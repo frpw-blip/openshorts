@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Share2, Instagram, Youtube, Video, CheckCircle, AlertCircle, X, Loader2, Copy, Wand2, Type, Calendar, Clock, Languages } from 'lucide-react';
+import { Télécharger, Share2, Instagram, Youtube, Video, CheckCircle, AlertCircle, X, Loader2, Copier, Wand2, Type, Calendar, Clock, Languages } from 'lucide-react';
 import { getApiUrl } from '../config';
 import SubtitleModal from './SubtitleModal';
-import HookModal from './HookModal';
-import TranslateModal from './TranslateModal';
+import AccrocheModal from './AccrocheModal';
+import TraduireModal from './TraduireModal';
 import { renderInBrowser } from '../lib/renderInBrowser';
 
 export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUserId, geminiApiKey, elevenLabsKey, onPlay, onPause }) {
@@ -21,17 +21,17 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
     const [postTitle, setPostTitle] = useState("");
     const [postDescription, setPostDescription] = useState("");
     const [isScheduling, setIsScheduling] = useState(false);
-    const [scheduleDate, setScheduleDate] = useState("");
+    const [scheduleDate, setPlanifierDate] = useState("");
 
     const [posting, setPosting] = useState(false);
     const [postResult, setPostResult] = useState(null);
 
     const [isEditing, setIsEditing] = useState(false);
     const [isSubtitling, setIsSubtitling] = useState(false);
-    const [isHooking, setIsHooking] = useState(false);
+    const [isAccrocheing, setIsAccrocheing] = useState(false);
     const [isTranslating, setIsTranslating] = useState(false);
-    const [showHookModal, setShowHookModal] = useState(false);
-    const [showTranslateModal, setShowTranslateModal] = useState(false);
+    const [showAccrocheModal, setShowAccrocheModal] = useState(false);
+    const [showTraduireModal, setShowTraduireModal] = useState(false);
     const [editError, setEditError] = useState(null);
 
     const [clipDuration, setClipDuration] = useState(clip.end && clip.start ? clip.end - clip.start : 30);
@@ -56,7 +56,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
             setPostTitle(clip.video_title_for_youtube_short || "Viral Short");
             setPostDescription(clip.video_description_for_instagram || clip.video_description_for_tiktok || "");
             setIsScheduling(false);
-            setScheduleDate("");
+            setPlanifierDate("");
             setPostResult(null);
         }
     }, [showModal, clip]);
@@ -189,8 +189,8 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
         }
     };
 
-    const handleHook = async (hookData) => {
-        setIsHooking(true);
+    const handleAccroche = async (hookData) => {
+        setIsAccrocheing(true);
         setEditError(null);
         try {
             if (hookData.remotion) {
@@ -206,7 +206,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                 });
                 setCurrentVideoUrl(blobUrl);
                 if (videoRef.current) videoRef.current.load();
-                setShowHookModal(false);
+                setShowAccrocheModal(false);
                 return;
             }
 
@@ -233,23 +233,23 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
             if (data.new_video_url) {
                 setCurrentVideoUrl(getApiUrl(data.new_video_url));
                 if (videoRef.current) videoRef.current.load();
-                setShowHookModal(false);
+                setShowAccrocheModal(false);
             }
         } catch (e) {
             setEditError(e.message);
             setTimeout(() => setEditError(null), 5000);
         } finally {
-            setIsHooking(false);
+            setIsAccrocheing(false);
         }
     };
 
-    const handleTranslate = async (options) => {
-        console.log('[Translate] Starting translation with options:', options);
+    const handleTraduire = async (options) => {
+        console.log('[Traduire] Starting translation with options:', options);
         setIsTranslating(true);
         setEditError(null);
         try {
             const apiKey = elevenLabsKey;
-            console.log('[Translate] API Key available:', !!apiKey);
+            console.log('[Traduire] API Key available:', !!apiKey);
 
             if (!apiKey) {
                 throw new Error("ElevenLabs API Key is missing. Please set it in Settings.");
@@ -261,8 +261,8 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                 target_language: options.targetLanguage,
                 input_filename: currentVideoUrl.split('/').pop()
             };
-            console.log('[Translate] Request body:', requestBody);
-            console.log('[Translate] Sending request to /api/translate');
+            console.log('[Traduire] Request body:', requestBody);
+            console.log('[Traduire] Sending request to /api/translate');
 
             const res = await fetch(getApiUrl('/api/translate'), {
                 method: 'POST',
@@ -273,11 +273,11 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                 body: JSON.stringify(requestBody)
             });
 
-            console.log('[Translate] Response status:', res.status);
+            console.log('[Traduire] Response status:', res.status);
 
             if (!res.ok) {
                 const errText = await res.text();
-                console.error('[Translate] Error response:', errText);
+                console.error('[Traduire] Error response:', errText);
                 try {
                     const jsonErr = JSON.parse(errText);
                     throw new Error(jsonErr.detail || errText);
@@ -288,17 +288,17 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
             }
 
             const data = await res.json();
-            console.log('[Translate] Success response:', data);
+            console.log('[Traduire] Success response:', data);
             if (data.new_video_url) {
                 setCurrentVideoUrl(getApiUrl(data.new_video_url));
                 if (videoRef.current) {
                     videoRef.current.load();
                 }
-                setShowTranslateModal(false);
+                setShowTraduireModal(false);
             }
 
         } catch (e) {
-            console.error('[Translate] Exception:', e);
+            console.error('[Traduire] Exception:', e);
             setEditError(e.message);
             setTimeout(() => setEditError(null), 5000);
         } finally {
@@ -360,14 +360,14 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                 }
             }
 
-            setPostResult({ success: true, msg: isScheduling ? "Scheduled successfully!" : "Posted successfully!" });
+            setPostResult({ success: true, msg: isScheduling ? "Planifierd successfully!" : "Posted successfully!" });
             setTimeout(() => {
                 setShowModal(false);
                 setPostResult(null);
             }, 3000);
 
         } catch (e) {
-            setPostResult({ success: false, msg: `Failed: ${e.message}` });
+            setPostResult({ success: false, msg: `Échec: ${e.message}` });
         } finally {
             setPosting(false);
         }
@@ -401,7 +401,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                     </span>
                 </div>
 
-                {/* Auto Edit Overlay if Processing */}
+                {/* Auto Edit Overlay if Traitement...}
                 {isEditing && (
                     <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center z-10 p-4 text-center">
                         <Loader2 size={32} className="text-primary animate-spin mb-3" />
@@ -475,20 +475,20 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                         className="col-span-1 py-2 bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 text-white rounded-lg text-xs font-bold shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mb-1 truncate px-1"
                     >
                         {isSubtitling ? <Loader2 size={14} className="animate-spin" /> : <Type size={14} />}
-                        {isSubtitling ? 'Adding...' : 'Subtitles'}
+                        {isSubtitling ? 'Adding...' : 'Sous-titres'}
                     </button>
 
                     <button
-                        onClick={() => setShowHookModal(true)}
-                        disabled={isHooking}
+                        onClick={() => setShowAccrocheModal(true)}
+                        disabled={isAccrocheing}
                         className="col-span-1 py-2 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black rounded-lg text-xs font-bold shadow-lg shadow-yellow-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mb-1 truncate px-1"
                     >
-                        {isHooking ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
-                        {isHooking ? 'Adding...' : 'Viral Hook'}
+                        {isAccrocheing ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
+                        {isAccrocheing ? 'Adding...' : 'Viral Accroche'}
                     </button>
 
                     <button
-                        onClick={() => setShowTranslateModal(true)}
+                        onClick={() => setShowTraduireModal(true)}
                         disabled={isTranslating}
                         className="col-span-1 py-2 bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-teal-500 text-white rounded-lg text-xs font-bold shadow-lg shadow-green-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mb-1 truncate px-1"
                     >
@@ -507,7 +507,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                             e.preventDefault();
                             try {
                                 const response = await fetch(currentVideoUrl);
-                                if (!response.ok) throw new Error('Download failed');
+                                if (!response.ok) throw new Error('Télécharger failed');
                                 const blob = await response.blob();
                                 const url = window.URL.createObjectURL(blob);
                                 const a = document.createElement('a');
@@ -519,13 +519,13 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                                 window.URL.revokeObjectURL(url);
                                 document.body.removeChild(a);
                             } catch (err) {
-                                console.error('Download error:', err);
+                                console.error('Télécharger error:', err);
                                 window.open(currentVideoUrl, '_blank');
                             }
                         }}
                         className="col-span-1 py-2 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-2 border border-white/5 truncate px-2"
                     >
-                        <Download size={14} className="shrink-0" /> Download
+                        <Télécharger size={14} className="shrink-0" /> Télécharger
                     </button>
                 </div>
             </div>
@@ -541,7 +541,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                             <X size={20} />
                         </button>
 
-                        <h3 className="text-lg font-bold text-white mb-4">Post / Schedule</h3>
+                        <h3 className="text-lg font-bold text-white mb-4">Post / Planifier</h3>
 
                         {!uploadPostKey && (
                             <div className="mb-4 p-3 bg-yellow-500/10 border border-yellow-500/20 text-yellow-200 text-xs rounded-lg flex items-start gap-2">
@@ -578,7 +578,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                             <div className="p-3 bg-white/5 rounded-lg border border-white/5">
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center gap-2 text-sm text-white font-medium">
-                                        <Calendar size={16} className="text-purple-400" /> Schedule Post
+                                        <Calendar size={16} className="text-purple-400" /> Planifier Post
                                     </div>
                                     <label className="relative inline-flex items-center cursor-pointer">
                                         <input type="checkbox" checked={isScheduling} onChange={(e) => setIsScheduling(e.target.checked)} className="sr-only peer" />
@@ -593,7 +593,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                                             <input
                                                 type="datetime-local"
                                                 value={scheduleDate}
-                                                onChange={(e) => setScheduleDate(e.target.value)}
+                                                onChange={(e) => setPlanifierDate(e.target.value)}
                                                 className="w-full bg-black/40 border border-white/10 rounded-lg p-2 pl-9 text-sm text-white focus:outline-none focus:border-purple-500/50 [color-scheme:dark]"
                                             />
                                             <Clock size={14} className="absolute left-3 top-2.5 text-zinc-500" />
@@ -634,7 +634,7 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                             disabled={posting || !uploadPostKey}
                             className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl text-white font-bold transition-all flex items-center justify-center gap-2"
                         >
-                            {posting ? <><Loader2 size={16} className="animate-spin" /> {isScheduling ? 'Scheduling...' : 'Publishing...'}</> : <><Share2 size={16} /> {isScheduling ? 'Schedule Post' : 'Publish Now'}</>}
+                            {posting ? <><Loader2 size={16} className="animate-spin" /> {isScheduling ? 'Scheduling...' : 'Publiering...'}</> : <><Share2 size={16} /> {isScheduling ? 'Planifier Post' : 'Publier Now'}</>}
                         </button>
                     </div>
                 </div>
@@ -644,29 +644,29 @@ export default function ResultCard({ clip, index, jobId, uploadPostKey, uploadUs
                 isOpen={showSubtitleModal}
                 onClose={() => setShowSubtitleModal(false)}
                 onGenerate={handleSubtitle}
-                isProcessing={isSubtitling}
+                isTraitement...sSubtitling}
                 videoUrl={originalVideoUrl}
                 jobId={jobId}
                 clipIndex={index}
-                existingHook={activeLayers.hook}
+                existingAccroche={activeLayers.hook}
             />
 
-            <HookModal
-                isOpen={showHookModal}
-                onClose={() => setShowHookModal(false)}
-                onGenerate={handleHook}
-                isProcessing={isHooking}
+            <AccrocheModal
+                isOpen={showAccrocheModal}
+                onClose={() => setShowAccrocheModal(false)}
+                onGenerate={handleAccroche}
+                isTraitement...sAccrocheing}
                 videoUrl={originalVideoUrl}
                 initialText={clip.viral_hook_text}
                 durationInSeconds={clip.end && clip.start ? clip.end - clip.start : 30}
-                existingSubtitles={activeLayers.subtitles}
+                existingSous-titres={activeLayers.subtitles}
             />
 
-            <TranslateModal
-                isOpen={showTranslateModal}
-                onClose={() => setShowTranslateModal(false)}
-                onTranslate={handleTranslate}
-                isProcessing={isTranslating}
+            <TraduireModal
+                isOpen={showTraduireModal}
+                onClose={() => setShowTraduireModal(false)}
+                onTraduire={handleTraduire}
+                isTraitement...sTranslating}
                 videoUrl={currentVideoUrl}
                 hasApiKey={!!elevenLabsKey}
             />

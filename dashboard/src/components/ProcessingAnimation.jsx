@@ -34,7 +34,7 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
         // Stop Sync: Pause
         videoRef.current.pause();
 
-        // If Analysis Complete and we just stopped syncing (paused clip), we might want to return to ambient loop?
+        // If Analyse Terminée and we just stopped syncing (paused clip), we might want to return to ambient loop?
         // User issue: "ahora el video loop original que sale oscurito ahora bien pero es una imagen estatica no se está reproduciendo el video en bucle como antes"
         // This means when NOT synced, it should loop.
         
@@ -184,11 +184,11 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
           <div className={`absolute top-4 left-4 z-30 flex items-center gap-2 px-3 py-1.5 backdrop-blur-md rounded-lg border text-xs font-mono font-bold uppercase transition-all duration-500 ${isComplete ? 'bg-green-500/10 border-green-500/20 text-green-400' : 'bg-black/60 border-primary/30 text-primary animate-pulse'}`}>
             {isComplete ? (
                 <>
-                    <CheckCircle size={14} /> Analysis Complete
+                    <CheckCircle size={14} /> Analyse Terminée
                 </>
             ) : (
                 <>
-                    <Scan size={14} /> Scanning Content...
+                    <Scan size={14} /> Analyse du Contenu...
                 </>
             )}
           </div>
@@ -217,7 +217,7 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
        {/* Synced Playing Indicator */}
        {isSyncedPlaying && (
            <div className="absolute top-4 right-4 z-30 flex items-center gap-2 px-3 py-1.5 bg-red-600/90 backdrop-blur text-white rounded-lg shadow-lg animate-pulse font-bold text-[10px] uppercase tracking-wider border border-white/20">
-               <Activity size={12} /> Live Sync
+               <Activity size={12} /> Sync en Direct
            </div>
        )}
       
@@ -225,8 +225,8 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
       {!isSyncedPlaying && !isComplete && (
           <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-30 flex justify-between items-end border-t border-white/5">
               <div className="font-mono text-[10px] text-primary/80 space-y-1">
-                 <div className="flex items-center gap-2"><Activity size={10} className="animate-bounce" /> > ANALYSIS_THREAD_01: ACTIVE</div>
-                 <div className="flex items-center gap-2"><Radio size={10} /> > AUDIO_TRANSCRIPT: PROCESSING</div>
+                 <div className="flex items-center gap-2"><Activity size={10} className="animate-bounce" /> > THREAD_ANALYSE_01 : ACTIF</div>
+                 <div className="flex items-center gap-2"><Radio size={10} /> > TRANSCRIPTION_AUDIO : EN COURS</div>
               </div>
               <div className="flex gap-1">
                  <div className="w-1 h-3 bg-primary/40 animate-[pulse_0.5s_infinite]"></div>

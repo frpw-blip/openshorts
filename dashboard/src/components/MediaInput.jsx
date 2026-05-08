@@ -34,7 +34,7 @@ export default function MediaInput({ onProcess, isProcessing }) {
                         }`}
                 >
                     <Youtube size={18} />
-                    YouTube URL
+                    URL YouTube
                 </button>
                 <button
                     onClick={() => setMode('file')}
@@ -44,7 +44,7 @@ export default function MediaInput({ onProcess, isProcessing }) {
                         }`}
                 >
                     <Upload size={18} />
-                    Upload File
+                    Importer un fichier
                 </button>
             </div>
 
@@ -88,8 +88,8 @@ export default function MediaInput({ onProcess, isProcessing }) {
                                     className="hidden"
                                 />
                                 <Upload className="mx-auto mb-3 text-zinc-500" size={24} />
-                                <p className="text-zinc-400">Click to upload or drag and drop</p>
-                                <p className="text-xs text-zinc-600 mt-1">MP4, MOV up to 500MB</p>
+                                <p className="text-zinc-400">Cliquez pour importer ou glissez-déposez</p>
+                                <p className="text-xs text-zinc-600 mt-1">MP4, MOV jusqu'à 500Mo</p>
                             </label>
                         )}
                     </div>
@@ -103,11 +103,11 @@ export default function MediaInput({ onProcess, isProcessing }) {
                     {isProcessing ? (
                         <>
                             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            Processing Video...
+                            Traitement en cours...
                         </>
                     ) : (
                         <>
-                            Generate Clips
+                            Générer les Clips
                         </>
                     )}
                 </button>

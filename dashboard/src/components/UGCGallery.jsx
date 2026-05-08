@@ -33,7 +33,7 @@ export default function UGCGallery() {
     return (
       <div className="flex items-center justify-center h-64">
         <Loader2 size={24} className="animate-spin text-violet-400" />
-        <span className="ml-2 text-zinc-400">Loading gallery...</span>
+        <span className="ml-2 text-zinc-400">Chargement de la galerie...</span>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default function UGCGallery() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-zinc-200">UGC Gallery</h2>
+          <h2 className="text-lg font-bold text-zinc-200">Galerie UGC</h2>
           <p className="text-xs text-zinc-500">{videos.length} videos · {avatars.length} avatars</p>
         </div>
         <a
@@ -52,7 +52,7 @@ export default function UGCGallery() {
           rel="noopener noreferrer"
           className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1"
         >
-          <ExternalLink size={12} /> Public Gallery
+          <ExternalLink size={12} /> Galerie Publique
         </a>
       </div>
 
@@ -81,7 +81,7 @@ export default function UGCGallery() {
         videos.length === 0 ? (
           <div className="text-center py-16">
             <Film size={40} className="mx-auto text-zinc-700 mb-3" />
-            <p className="text-sm text-zinc-500">No videos yet. Generate one from AI Shorts.</p>
+            <p className="text-sm text-zinc-500">Aucune vidéo. Générez-en une depuis IA Shorts.</p>
           </div>
         ) : (
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
@@ -97,7 +97,7 @@ export default function UGCGallery() {
         avatars.length === 0 ? (
           <div className="text-center py-16">
             <User size={40} className="mx-auto text-zinc-700 mb-3" />
-            <p className="text-sm text-zinc-500">No avatars yet. Generate actors from AI Shorts.</p>
+            <p className="text-sm text-zinc-500">Aucun avatar. Générez des acteurs depuis IA Shorts.</p>
           </div>
         ) : (
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3">
@@ -124,13 +124,13 @@ function AvatarCard({ avatar, copied, onCopy }) {
             <button
               onClick={() => onCopy(avatar.description, `avatar-${avatar.key}`)}
               className="absolute top-0 right-0 p-0.5 text-zinc-600 hover:text-zinc-300"
-              title="Copy prompt"
+              title="Copier le prompt"
             >
               {copied === `avatar-${avatar.key}` ? <Check size={9} /> : <Copy size={9} />}
             </button>
           </div>
         ) : (
-          <p className="text-[9px] text-zinc-600 italic">No description</p>
+          <p className="text-[9px] text-zinc-600 italic">Aucune description</p>
         )}
         <a
           href={avatar.url}
@@ -198,7 +198,7 @@ function VideoCard({ video, copied, onCopy }) {
       </div>
 
       <div className="p-2 space-y-1">
-        <h3 className="text-[11px] font-semibold text-zinc-200 truncate">{video.title || 'Untitled'}</h3>
+        <h3 className="text-[11px] font-semibold text-zinc-200 truncate">{video.title || 'Sans titre'}</h3>
         <p className="text-[9px] text-zinc-500">
           {video.duration?.toFixed(0)}s · ${video.cost_estimate?.total?.toFixed(2) || '?'}
         </p>
@@ -208,7 +208,7 @@ function VideoCard({ video, copied, onCopy }) {
             <button
               onClick={() => onCopy(`${caption}\n${hashtags}`, `caption-${video.video_id}`)}
               className="absolute top-0 right-0 p-0.5 text-zinc-600 hover:text-zinc-300"
-              title="Copy caption"
+              title="Copier la légende"
             >
               {copied === `caption-${video.video_id}` ? <Check size={9} /> : <Copy size={9} />}
             </button>

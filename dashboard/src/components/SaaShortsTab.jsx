@@ -46,43 +46,43 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
   const [videoMode, setVideoMode] = useState('lowcost'); // "lowcost" or "premium"
   const [description, setDescription] = useState('');
   const [style, setStyle] = useState('ugc');
-  const [language, setLanguage] = useState('en');
+  const [language, setLangue] = useState('en');
   const [actorGender, setActorGender] = useState('female');
   const [numScripts, setNumScripts] = useState(3);
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState('');
   const [fromCache, setFromCache] = useState(() => !!loadCache());
 
-  // Step 1: Analysis results
-  const [analysis, setAnalysis] = useState(() => loadCache()?.analysis || null);
+  // Step 1: Analyse results
+  const [analysis, setAnalyse] = useState(() => loadCache()?.analysis || null);
   const [webResearch, setWebResearch] = useState(() => loadCache()?.webResearch || null);
   const [scripts, setScripts] = useState(() => loadCache()?.scripts || []);
   const [selectedScript, setSelectedScript] = useState(0);
 
-  // Step 2: Configure
+  // Step 2: Configurer
   const [voices, setVoices] = useState([]);
   const [selectedVoice, setSelectedVoice] = useState('21m00Tcm4TlvDq8ikWAM');
   const [actorDescription, setActorDescription] = useState('');
   const [editedNarration, setEditedNarration] = useState('');
   const [actorOptions, setActorOptions] = useState([]);
   const [selectedActor, setSelectedActor] = useState(null);
-  const [generatingActors, setGeneratingActors] = useState(false);
+  const [generatingActors, setGénération...ors] = useState(false);
   const [actorGallery, setActorGallery] = useState([]);
   const [loadingGallery, setLoadingGallery] = useState(false);
   const [uploadedActorPreview, setUploadedActorPreview] = useState(null); // {localPreview, serverUrl}
   const [productPhoto, setProductPhoto] = useState(null); // {preview, serverUrl}
   const [productDescription, setProductDescription] = useState('');
 
-  // Step 3: Generate
-  const [generating, setGenerating] = useState(false);
+  // Step 3: Générer
+  const [generating, setGénération... useState(false);
   const [jobId, setJobId] = useState(null);
   const [genLogs, setGenLogs] = useState([]);
   const [genStatus, setGenStatus] = useState('idle');
-  const [genResult, setGenResult] = useState(null);
+  const [genRésultat, setGenRésultat] = useState(null);
 
   // Publish
   const [publishing, setPublishing] = useState(false);
-  const [publishResult, setPublishResult] = useState(null);
+  const [publishRésultat, setPublishRésultat] = useState(null);
   const [publishPlatforms, setPublishPlatforms] = useState({ tiktok: true, instagram: true, youtube: true });
   const [isScheduling, setIsScheduling] = useState(false);
   const [scheduleDate, setScheduleDate] = useState('');
@@ -143,7 +143,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
           if (res.status === 404) {
             // Job lost (server restart) — treat as failed so Retry appears
             setGenStatus('failed');
-            setGenerating(false);
+            setGénération...lse);
             setGenLogs((prev) => [...prev, 'Job lost after server restart. Click Retry to resume from cached assets.']);
             clearInterval(interval);
             return;
@@ -153,13 +153,13 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
           if (data.logs) setGenLogs(data.logs);
           if (data.status === 'completed') {
             setGenStatus('completed');
-            setGenResult(data.result);
-            setGenerating(false);
+            setGenRésultat(data.result);
+            setGénération...lse);
             setStep(4);
             clearInterval(interval);
           } else if (data.status === 'failed') {
             setGenStatus('failed');
-            setGenerating(false);
+            setGénération...lse);
             clearInterval(interval);
           }
         } catch (e) {
@@ -212,13 +212,13 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
       });
 
       if (!res.ok) {
-        let msg = 'Analysis failed';
+        let msg = 'Analyse failed';
         try { const err = await res.json(); msg = err.detail || msg; } catch { msg = await res.text() || msg; }
         throw new Error(msg);
       }
 
       const data = await res.json();
-      setAnalysis(data.analysis);
+      setAnalyse(data.analysis);
       setWebResearch(data.web_research || null);
       setScripts(data.scripts);
       setSelectedScript(0);
@@ -249,7 +249,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
     }
   };
 
-  const handleGenerate = async () => {
+  const handleGénérer = async () => {
     if (!falKey) {
       alert('fal.ai API key required. Set it in Settings.');
       return;
@@ -259,10 +259,10 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
       return;
     }
 
-    setGenerating(true);
+    setGénération...ue);
     setGenLogs(['Starting video generation...']);
     setGenStatus('processing');
-    setGenResult(null);
+    setGenRésultat(null);
     setStep(3);
 
     try {
@@ -301,16 +301,16 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
     } catch (e) {
       setGenStatus('failed');
       setGenLogs((prev) => [...prev, `Error: ${e.message}`]);
-      setGenerating(false);
+      setGénération...lse);
     }
   };
 
   const handleRetry = async () => {
     if (!jobId) return;
-    setGenerating(true);
+    setGénération...ue);
     setGenLogs(['Retrying from cached assets...']);
     setGenStatus('processing');
-    setGenResult(null);
+    setGenRésultat(null);
 
     try {
       const scriptToSend = { ...scripts[selectedScript] };
@@ -347,7 +347,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
     } catch (e) {
       setGenStatus('failed');
       setGenLogs((prev) => [...prev, `Retry error: ${e.message}`]);
-      setGenerating(false);
+      setGénération...lse);
     }
   };
 
@@ -361,7 +361,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
     setStep(0);
     setUrl('');
     setAnalyzeError('');
-    setAnalysis(null);
+    setAnalyse(null);
     setWebResearch(null);
     setScripts([]);
     setFromCache(false);
@@ -370,8 +370,8 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
     setJobId(null);
     setGenLogs([]);
     setGenStatus('idle');
-    setGenResult(null);
-    setGenerating(false);
+    setGenRésultat(null);
+    setGénération...lse);
     setActorDescription('');
     setEditedNarration('');
   };
@@ -388,10 +388,10 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-center justify-center">
                 <Zap size={20} className="text-white" />
               </div>
-              AI Shorts
+              IA Shorts
             </h1>
             <p className="text-sm text-zinc-500 mt-1">
-              Generate viral UGC videos for any product or business
+              Générez des vidéos UGC virales pour n'importe quel produit ou entreprise
             </p>
           </div>
           {step > 0 && (
@@ -403,7 +403,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
 
         {/* Progress Steps */}
         <div className="flex items-center gap-2 mb-8">
-          {['Setup', 'Analysis', 'Configure', 'Generate', 'Result'].map((label, i) => (
+          {['Configuration', 'Analyse', 'Configurer', 'Générer', 'Résultat'].map((label, i) => (
             <React.Fragment key={i}>
               {i > 0 && <div className={`flex-1 h-px ${i <= step ? 'bg-violet-500' : 'bg-white/10'}`} />}
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
@@ -428,9 +428,9 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
         {step === 0 && (
           <div className="animate-[fadeIn_0.3s_ease-out] space-y-6">
             <div className="glass-panel p-8 space-y-6">
-              {/* Video Mode Selector */}
+              {/* Mode Vidéo Selector */}
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-3">Video Mode</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-3">Mode Vidéo</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => setVideoMode('lowcost')}
@@ -441,7 +441,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className={`text-sm font-semibold ${videoMode === 'lowcost' ? 'text-green-300' : 'text-zinc-300'}`}>Low Cost</span>
+                      <span className={`text-sm font-semibold ${videoMode === 'lowcost' ? 'text-green-300' : 'text-zinc-300'}`}>Économique</span>
                       <span className="text-xs font-mono text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full">~$0.80</span>
                     </div>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">Hailuo 2.3 img2video + VEED Lipsync. Good movement + lip-sync. Recommended.</p>
@@ -464,7 +464,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Website URL <span className="text-zinc-600">(optional)</span></label>
+                <label className="block text-sm font-medium text-zinc-300 mb-2">URL du site web <span className="text-zinc-600">(optional)</span></label>
                 <div className="flex gap-3">
                   <div className="relative flex-1">
                     <Globe size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
@@ -483,7 +483,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
 
               <div>
                 <label className="block text-sm font-medium text-zinc-300 mb-2">
-                  {url.trim() ? 'Extra context' : 'Describe your product/business'} <span className="text-zinc-600">{url.trim() ? '(optional)' : '(required if no URL)'}</span>
+                  {url.trim() ? 'Extra context' : 'Décrivez votre produit/entreprise'} <span className="text-zinc-600">{url.trim() ? '(optional)' : '(required if no URL)'}</span>
                 </label>
                 <textarea
                   value={description}
@@ -495,7 +495,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-3">Language</label>
+                <label className="block text-sm font-medium text-zinc-300 mb-3">Langue</label>
                 <div className="flex gap-2 mb-6">
                   {[
                     { id: 'en', label: 'English', flag: '🇺🇸' },
@@ -503,7 +503,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                   ].map((l) => (
                     <button
                       key={l.id}
-                      onClick={() => setLanguage(l.id)}
+                      onClick={() => setLangue(l.id)}
                       className={`flex-1 p-3 rounded-xl border text-center transition-all ${
                         language === l.id
                           ? 'border-violet-500/50 bg-violet-500/10 text-violet-300'
@@ -590,12 +590,12 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                 {analyzing ? (
                   <>
                     <Loader2 size={16} className="animate-spin" />
-                    {url.trim() ? 'Scraping + Researching web + Generating scripts... (45-90s)' : 'Generating scripts... (20-40s)'}
+                    {url.trim() ? 'Scraping + Researching web + Génération...ripts... (45-90s)' : 'Génération...ripts... (20-40s)'}
                   </>
                 ) : (
                   <>
                     <Sparkles size={16} />
-                    {url.trim() ? 'Research & Generate Scripts' : 'Generate Scripts'}
+                    {url.trim() ? 'Research & Générer Scripts' : 'Générer Scripts'}
                   </>
                 )}
               </button>
@@ -611,7 +611,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               <div className="glass-panel p-4">
                 <MessageSquare size={16} className="text-violet-400 mb-2" />
                 <h3 className="text-sm font-medium text-zinc-300">Pain Point Scripts</h3>
-                <p className="text-xs text-zinc-500 mt-1">Generates hook-problem-solution scripts targeting your audience&apos;s real pain points.</p>
+                <p className="text-xs text-zinc-500 mt-1">Générers hook-problem-solution scripts targeting your audience&apos;s real pain points.</p>
               </div>
               <div className="glass-panel p-4">
                 <Film size={16} className="text-violet-400 mb-2" />
@@ -622,15 +622,15 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
           </div>
         )}
 
-        {/* ── Step 1: Analysis Results ─────────────────────────── */}
+        {/* ── Step 1: Analyse Résultats ─────────────────────────── */}
         {step === 1 && analysis && (
           <div className="animate-[fadeIn_0.3s_ease-out] space-y-6">
-            {/* Analysis Summary */}
+            {/* Analyse Summary */}
             <div className="glass-panel p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold flex items-center gap-2">
                   <Eye size={18} className="text-violet-400" />
-                  {analysis.product_name || 'Analysis'}
+                  {analysis.product_name || 'Analyse'}
                 </h2>
                 <div className="flex items-center gap-2">
                   {fromCache && (
@@ -681,7 +681,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               </div>
             </div>
 
-            {/* Web Research Results */}
+            {/* Web Research Résultats */}
             {webResearch && (
               <div className="glass-panel p-6">
                 <h3 className="text-sm font-semibold text-zinc-300 mb-3 flex items-center gap-2">
@@ -757,7 +757,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
             <div>
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
                 <Sparkles size={18} className="text-yellow-400" />
-                Generated Scripts
+                Générerd Scripts
                 <span className="text-xs bg-white/10 px-2 py-0.5 rounded-full ml-auto">{scripts.length} scripts</span>
               </h2>
 
@@ -838,20 +838,20 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
 
             <div className="flex justify-between">
               <button onClick={() => setStep(0)} className="btn-secondary px-4 py-2 text-sm flex items-center gap-2">
-                <ChevronLeft size={14} /> Back
+                <ChevronLeft size={14} /> Retour
               </button>
               <button onClick={() => setStep(2)} className="btn-primary px-6 py-2 text-sm flex items-center gap-2">
-                Configure Video <ChevronRight size={14} />
+                Configurer Video <ChevronRight size={14} />
               </button>
             </div>
           </div>
         )}
 
-        {/* ── Step 2: Configure ────────────────────────────────── */}
+        {/* ── Step 2: Configurer ────────────────────────────────── */}
         {step === 2 && scripts[selectedScript] && (
           <div className="animate-[fadeIn_0.3s_ease-out] space-y-6">
             <div className="glass-panel p-6 space-y-5">
-              <h2 className="text-lg font-semibold">Configure Video</h2>
+              <h2 className="text-lg font-semibold">Configurer Video</h2>
               <p className="text-sm text-zinc-500">
                 Script: <strong className="text-zinc-300">{scripts[selectedScript].title}</strong>
               </p>
@@ -955,7 +955,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                 </p>
               </div>
 
-              {/* Actor Selection: Gallery + Generate New */}
+              {/* Actor Selection: Gallery + Générer New */}
               <div>
                 <label className="block text-sm font-medium text-zinc-300 mb-2 flex items-center gap-2">
                   <User size={14} /> AI Actor — Choose Your Actor
@@ -1055,7 +1055,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                   </div>
                 </div>
 
-                {/* Generate New Actors */}
+                {/* Générer New Actors */}
                 <p className="text-xs text-zinc-500 mb-2">{actorGallery.length > 0 ? 'Or generate new actors:' : 'Or describe your actor:'}</p>
                 <textarea
                   value={actorDescription}
@@ -1069,7 +1069,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                 <button
                   onClick={async () => {
                     if (!falKey || !actorDescription) return;
-                    setGeneratingActors(true);
+                    setGénération...ors(true);
                     setActorOptions([]);
                     setSelectedActor(null);
                     try {
@@ -1089,15 +1089,15 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                         }
                       }
                     } catch (e) { console.error(e); }
-                    finally { setGeneratingActors(false); }
+                    finally { setGénération...ors(false); }
                   }}
                   disabled={generatingActors || !falKey || !actorDescription}
                   className="mt-2 w-full text-sm bg-violet-500/20 text-violet-300 px-4 py-2.5 rounded-lg hover:bg-violet-500/30 transition-colors disabled:opacity-40 flex items-center justify-center gap-2 font-medium"
                 >
-                  {generatingActors ? <><Loader2 size={14} className="animate-spin" /> Generating 3 actors...</> : <><User size={14} /> {actorOptions.length > 0 ? 'Regenerate Actors' : 'Generate 3 New Actors'} (~$0.06)</>}
+                  {generatingActors ? <><Loader2 size={14} className="animate-spin" /> Génération...actors...</> : <><User size={14} /> {actorOptions.length > 0 ? 'Regenerate Actors' : 'Générer 3 New Actors'} (~$0.06)</>}
                 </button>
 
-                {/* Newly Generated Actor Options */}
+                {/* Newly Générerd Actor Options */}
                 {actorOptions.length > 0 && (
                   <div className="mt-3">
                     <p className="text-xs text-zinc-400 mb-2">New actors (select one):</p>
@@ -1170,19 +1170,19 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
 
             <div className="flex justify-between">
               <button onClick={() => setStep(1)} className="btn-secondary px-4 py-2 text-sm flex items-center gap-2">
-                <ChevronLeft size={14} /> Back
+                <ChevronLeft size={14} /> Retour
               </button>
               <button
-                onClick={handleGenerate}
+                onClick={handleGénérer}
                 disabled={!falKey || !elevenLabsKey || !selectedActor || generating}
                 className="btn-primary px-6 py-2 text-sm flex items-center gap-2 disabled:opacity-50"
               >
                 {generating ? (
-                  <><Loader2 size={14} className="animate-spin" /> Generating...</>
+                  <><Loader2 size={14} className="animate-spin" /> Génération...</>
                 ) : !selectedActor ? (
                   <><User size={14} /> Select an actor first</>
                 ) : (
-                  <><Film size={14} /> Generate Video (~${videoMode === 'lowcost' ? '0.65' : '2.00'})</>
+                  <><Film size={14} /> Générer la Vidéo (~${videoMode === 'lowcost' ? '0.65' : '2.00'})</>
                 )}
               </button>
             </div>
@@ -1210,9 +1210,9 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
               {/* Progress steps */}
               <div className="space-y-2 mb-4">
                 {[
-                  'Generating actor image + voiceover',
+                  'Génération...tor image + voiceover',
                   'Creating talking head video (2-5 min)',
-                  'Generating b-roll clips',
+                  'Génération...roll clips',
                   'Compositing final video',
                 ].map((label, i) => {
                   const logStr = genLogs.join(' ').toLowerCase();
@@ -1277,7 +1277,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                   </div>
                   <div className="flex gap-3">
                     <button
-                      onClick={() => { setStep(2); setGenStatus('idle'); setGenerating(false); }}
+                      onClick={() => { setStep(2); setGenStatus('idle'); setGénération...lse); }}
                       className="btn-secondary px-4 py-2 text-sm flex items-center gap-2"
                     >
                       <ChevronLeft size={14} /> Change Voice/Settings
@@ -1296,8 +1296,8 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
           </div>
         )}
 
-        {/* ── Step 4: Results ──────────────────────────────────── */}
-        {step === 4 && genResult && (
+        {/* ── Step 4: Résultats ──────────────────────────────────── */}
+        {step === 4 && genRésultat && (
           <div className="animate-[fadeIn_0.3s_ease-out] space-y-6">
             <div className="glass-panel p-6">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
@@ -1309,7 +1309,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                 {/* Video Player */}
                 <div className="aspect-[9/16] max-h-[500px] bg-black rounded-xl overflow-hidden relative">
                   <video
-                    src={getApiUrl(genResult.video_url)}
+                    src={getApiUrl(genRésultat.video_url)}
                     controls
                     className="w-full h-full object-contain"
                     autoPlay
@@ -1319,15 +1319,15 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                 {/* Details */}
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-medium text-zinc-300 mb-1">{genResult.script?.title}</h3>
-                    <p className="text-xs text-zinc-500">{genResult.duration?.toFixed(1)}s &middot; 9:16 vertical</p>
+                    <h3 className="text-sm font-medium text-zinc-300 mb-1">{genRésultat.script?.title}</h3>
+                    <p className="text-xs text-zinc-500">{genRésultat.duration?.toFixed(1)}s &middot; 9:16 vertical</p>
                   </div>
 
                   {/* Cost breakdown */}
-                  {genResult.cost_estimate && (
+                  {genRésultat.cost_estimate && (
                     <div className="p-3 bg-white/5 rounded-lg border border-white/10 space-y-1">
                       <div className="text-xs font-semibold text-zinc-300 mb-2">Cost Breakdown</div>
-                      {Object.entries(genResult.cost_estimate).filter(([k]) => k !== 'total').map(([k, v]) => (
+                      {Object.entries(genRésultat.cost_estimate).filter(([k]) => k !== 'total').map(([k, v]) => (
                         <div key={k} className="flex justify-between text-xs">
                           <span className="text-zinc-500">{k.replace(/_/g, ' ')}</span>
                           <span className="text-zinc-400">${v}</span>
@@ -1335,35 +1335,35 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                       ))}
                       <div className="flex justify-between text-sm font-semibold border-t border-white/10 pt-1 mt-1">
                         <span className="text-zinc-300">Total</span>
-                        <span className="text-green-400">${genResult.cost_estimate.total}</span>
+                        <span className="text-green-400">${genRésultat.cost_estimate.total}</span>
                       </div>
                     </div>
                   )}
 
                   {/* Caption */}
-                  {genResult.script?.caption && (
+                  {genRésultat.script?.caption && (
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-medium text-zinc-400">Caption</span>
                         <button
-                          onClick={() => handleCopy(genResult.script.caption, 'caption')}
+                          onClick={() => handleCopy(genRésultat.script.caption, 'caption')}
                           className="text-xs text-zinc-500 hover:text-white flex items-center gap-1"
                         >
                           {copied === 'caption' ? <Check size={10} /> : <Copy size={10} />}
                           {copied === 'caption' ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <p className="text-xs text-zinc-400 bg-white/5 p-2 rounded-lg">{genResult.script.caption}</p>
+                      <p className="text-xs text-zinc-400 bg-white/5 p-2 rounded-lg">{genRésultat.script.caption}</p>
                     </div>
                   )}
 
                   {/* Hashtags */}
-                  {genResult.script?.hashtags && (
+                  {genRésultat.script?.hashtags && (
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-medium text-zinc-400">Hashtags</span>
                         <button
-                          onClick={() => handleCopy(genResult.script.hashtags.join(' '), 'hashtags')}
+                          onClick={() => handleCopy(genRésultat.script.hashtags.join(' '), 'hashtags')}
                           className="text-xs text-zinc-500 hover:text-white flex items-center gap-1"
                         >
                           {copied === 'hashtags' ? <Check size={10} /> : <Copy size={10} />}
@@ -1371,7 +1371,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                         </button>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {genResult.script.hashtags.map((tag, i) => (
+                        {genRésultat.script.hashtags.map((tag, i) => (
                           <span key={i} className="text-[10px] bg-violet-500/10 text-violet-300 px-2 py-0.5 rounded-full">{tag}</span>
                         ))}
                       </div>
@@ -1381,7 +1381,7 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                   {/* Actions */}
                   <div className="flex gap-3 pt-2">
                     <a
-                      href={getApiUrl(genResult.video_url)}
+                      href={getApiUrl(genRésultat.video_url)}
                       download
                       className="btn-primary px-4 py-2 text-sm flex items-center gap-2"
                     >
@@ -1449,19 +1449,19 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                         <button
                           onClick={async () => {
                             const selected = Object.keys(publishPlatforms).filter(k => publishPlatforms[k]);
-                            if (selected.length === 0) { setPublishResult({ ok: false, msg: 'Select at least one platform' }); return; }
-                            if (isScheduling && !scheduleDate) { setPublishResult({ ok: false, msg: 'Select a date' }); return; }
+                            if (selected.length === 0) { setPublishRésultat({ ok: false, msg: 'Select at least one platform' }); return; }
+                            if (isScheduling && !scheduleDate) { setPublishRésultat({ ok: false, msg: 'Select a date' }); return; }
 
                             setPublishing(true);
-                            setPublishResult(null);
+                            setPublishRésultat(null);
                             try {
                               const payload = {
                                 job_id: jobId,
                                 api_key: uploadPostKey,
                                 user_id: uploadUserId,
                                 platforms: selected,
-                                title: genResult.script?.title,
-                                description: genResult.script?.caption || genResult.script?.full_narration,
+                                title: genRésultat.script?.title,
+                                description: genRésultat.script?.caption || genRésultat.script?.full_narration,
                               };
                               if (isScheduling && scheduleDate) {
                                 payload.scheduled_date = new Date(scheduleDate).toISOString();
@@ -1476,9 +1476,9 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                                 const err = await res.json().catch(() => ({ detail: 'Failed' }));
                                 throw new Error(err.detail || 'Failed');
                               }
-                              setPublishResult({ ok: true, msg: isScheduling ? 'Scheduled!' : 'Published!' });
+                              setPublishRésultat({ ok: true, msg: isScheduling ? 'Scheduled!' : 'Published!' });
                             } catch (e) {
-                              setPublishResult({ ok: false, msg: e.message });
+                              setPublishRésultat({ ok: false, msg: e.message });
                             } finally {
                               setPublishing(false);
                             }
@@ -1493,9 +1493,9 @@ export default function SaaShortsTab({ geminiApiKey, elevenLabsKey, falKey, uplo
                           )}
                         </button>
 
-                        {publishResult && (
-                          <p className={`text-xs ${publishResult.ok ? 'text-green-400' : 'text-red-400'}`}>
-                            {publishResult.msg}
+                        {publishRésultat && (
+                          <p className={`text-xs ${publishRésultat.ok ? 'text-green-400' : 'text-red-400'}`}>
+                            {publishRésultat.msg}
                           </p>
                         )}
                       </>

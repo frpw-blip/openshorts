@@ -84,7 +84,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         });
     }, [clips, startOffset]);
 
-    const [scheduling, setScheduling] = useState(false);
+    const [scheduling, setPlanification... useState(false);
     const [progress, setProgress] = useState({ current: 0, total: 0, results: [] });
     const [done, setDone] = useState(false);
 
@@ -92,7 +92,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
     const prevOpen = React.useRef(false);
     React.useEffect(() => {
         if (isOpen && !prevOpen.current) {
-            setScheduling(false);
+            setPlanification...lse);
             setDone(false);
             setProgress({ current: 0, total: 0, results: [] });
         }
@@ -107,7 +107,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         if (!uploadPostKey || !uploadUserId) return;
         if (selectedPlatforms.length === 0) return;
 
-        setScheduling(true);
+        setPlanification...ue);
         setDone(false);
         const total = schedule.length;
         setProgress({ current: 0, total, results: [] });
@@ -154,7 +154,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         }
 
         setDone(true);
-        setScheduling(false);
+        setPlanification...lse);
     };
 
     const successCount = progress.results.filter(r => r.success).length;
@@ -350,7 +350,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
                         disabled={scheduling}
                         className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-zinc-300 rounded-xl font-medium transition-colors disabled:opacity-50"
                     >
-                        {done ? 'Cerrar' : 'Cancelar'}
+                        {done ? 'Cerrar' : 'Annulerar'}
                     </button>
                     {!done ? (
                         <button
