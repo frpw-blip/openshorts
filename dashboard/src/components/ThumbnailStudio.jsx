@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from 'react';
 import { Upload, Image, Loader2, Send, Check, Télécharger, ArrowRight, ArrowLeft, Sparkles, Video, Type, X, Plus, MessageSquare, FileText, Youtube, AlertCircle, CheckCircle2, Settings } from 'lucide-react';
 import { getApiUrl } from '../config';
 
-const STEPS = ['Input', 'Titles', 'Générer', 'Description', 'Publier'];
+const STEPS = ['Input', 'Titles', 'Generate', 'Description', 'Publier'];
 
 function StepIndicator({ currentStep }) {
   return (
@@ -99,7 +99,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
 
   // Step 1 state
   const [videoFile, setVideoFile] = useState(null);
-  const [isAnalyse...etIsAnalyse... useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   // Step 2 state
   const [sessionId, setSessionId] = useState(null);
@@ -116,8 +116,8 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
   const [bgImage, setBgImage] = useState(null);
   const [extraPrompt, setExtraPrompt] = useState('');
   const [thumbnailCount, setMiniatureCount] = useState(3);
-  const [isGénération...etIsGénération... useState(false);
-  const [generatedMiniatures, setGénérerdMiniatures] = useState([]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedMiniatures, setGeneratedMiniatures] = useState([]);
 
   // Description state
   const [description, setDescription] = useState('');
@@ -163,10 +163,10 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  // --- Step 1: Analyser Video ---
-  const handleAnalyser = async () => {
+  // --- Step 1: Analyser la Vidéo ---
+  const handleAnalyze = async () => {
     if (!geminiApiKey) return alert('Please set your Gemini API key in Settings first.');
-    setIsAnalyse...ue);
+    setIsAnalyzing(true);
 
     try {
       const formData = new FormData();
@@ -201,9 +201,9 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
       }]);
       setStep(1);
     } catch (e) {
-      alert(`Analysis failed: ${e.message}`);
+      alert(`Analyse échouée : ${e.message}`);
     } finally {
-      setIsAnalyse...lse);
+      setIsAnalyzing(false);
     }
   };
 
@@ -273,14 +273,14 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  // --- Step 3: Générer Miniatures ---
-  const handleGénérer = async () => {
+  // --- Step 3: Generate Miniatures ---
+  const handleGenerate = async () => {
     if (!geminiApiKey) return alert('Please set your Gemini API key in Settings first.');
     const finalTitle = selectedTitle || manualTitle;
     if (!finalTitle) return alert('Please select or enter a title first.');
 
-    setIsGénération...ue);
-    setGénérerdMiniatures([]);
+    setIsGenerating(true);
+    setGeneratedMiniatures([]);
 
     try {
       const formData = new FormData();
@@ -306,11 +306,11 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
       if (!data.thumbnails || data.thumbnails.length === 0) {
         throw new Error('No thumbnails were generated. Your Gemini API key may not have access to image generation.');
       }
-      setGénérerdMiniatures(data.thumbnails);
+      setGeneratedMiniatures(data.thumbnails);
     } catch (e) {
       alert(`Generation failed: ${e.message}`);
     } finally {
-      setIsGénération...lse);
+      setIsGenerating(false);
     }
   };
 
@@ -333,7 +333,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
   };
 
   // --- Description Generation ---
-  const handleGénérerDescription = async () => {
+  const handleGenerateDescription = async () => {
     if (!geminiApiKey) return alert('Please set your Gemini API key in Settings first.');
     const finalTitle = selectedTitle || manualTitle;
     if (!finalTitle) return alert('Please select a title first.');
@@ -440,7 +440,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     setFaceImage(null);
     setBgImage(null);
     setExtraPrompt('');
-    setGénérerdMiniatures([]);
+    setGeneratedMiniatures([]);
     setDescription('');
     setIsDescribing(false);
     setSelectedMiniature(null);
@@ -468,7 +468,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
             </button>
           )}
         </div>
-        <p className="text-sm text-zinc-500 mb-6">Générer viral titles, AI thumbnails, descriptions and publish directly to YouTube</p>
+        <p className="text-sm text-zinc-500 mb-6">Generate viral titles, AI thumbnails, descriptions and publish directly to YouTube</p>
 
         <StepIndicator currentStep={step} />
 
@@ -493,7 +493,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                   <Video size={16} className="text-blue-400" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Analyser Video</h3>
+                  <h3 className="text-sm font-semibold text-white">Analyser la Vidéo</h3>
                   <p className="text-xs text-zinc-500">AI suggests viral titles from your content</p>
                 </div>
               </div>
@@ -521,19 +521,19 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
               )}
 
               <button
-                onClick={handleAnalyser}
-                disabled={isAnalyse... !videoFile}
+                onClick={handleAnalyze}
+                disabled={isAnalyzing || !videoFile}
                 className="w-full btn-primary py-3 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isAnalyse...(
+                {isAnalyzing ? (
                   <>
                     <Loader2 size={16} className="animate-spin" />
-                    Analyse...deo...
+                    Analyse en cours...
                   </>
                 ) : (
                   <>
                     <Sparkles size={16} />
-                    Analyser & Get Titles
+                    Analyser & Obtenir les Titres
                   </>
                 )}
               </button>
@@ -789,30 +789,30 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
               </div>
 
               <button
-                onClick={handleGénérer}
+                onClick={handleGenerate}
                 disabled={isGenerating}
                 className="w-full btn-primary py-4 text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isGénération...(
+                {isGenerating ? (
                   <>
                     <Loader2 size={16} className="animate-spin" />
-                    Génération...umbnails...
+                    Generating thumbnails...
                   </>
                 ) : (
                   <>
                     <Sparkles size={16} />
-                    Générer Miniatures
+                    Generate Miniatures
                   </>
                 )}
               </button>
 
             </div>
 
-            {/* Right: Générerd Miniatures */}
+            {/* Right: Generated Miniatures */}
             <div className="md:col-span-3">
               {generatedMiniatures.length > 0 ? (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-zinc-400">Générerd Miniatures — click to select for publishing</h3>
+                  <h3 className="text-sm font-semibold text-zinc-400">Generated Miniatures — click to select for publishing</h3>
                   <div className="grid gap-4">
                     {generatedMiniatures.map((url, i) => (
                       <div
@@ -855,11 +855,11 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
 
                   {/* Regenerate */}
                   <button
-                    onClick={handleGénérer}
+                    onClick={handleGenerate}
                     disabled={isGenerating}
                     className="w-full py-3 bg-white/5 hover:bg-white/10 text-zinc-300 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-colors border border-white/10 disabled:opacity-50"
                   >
-                    {isGénération...(
+                    {isGenerating ? (
                       <>
                         <Loader2 size={14} className="animate-spin" />
                         Regenerating...
@@ -883,11 +883,11 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     </button>
                   )}
                 </div>
-              ) : isGénération...(
+              ) : isGenerating ? (
                 <div className="h-full flex flex-col items-center justify-center text-zinc-500 space-y-4 min-h-[400px]">
                   <div className="w-16 h-16 rounded-full border-2 border-zinc-800 border-t-primary animate-spin" />
                   <div className="text-center">
-                    <p className="text-sm font-medium text-zinc-400">Génération...umbnails...</p>
+                    <p className="text-sm font-medium text-zinc-400">Generating thumbnails...</p>
                     <p className="text-xs text-zinc-600 mt-1">This may take a minute per thumbnail</p>
                   </div>
                 </div>
@@ -898,7 +898,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                   </div>
                   <div className="text-center">
                     <p className="text-sm text-zinc-400">Your thumbnails will appear here</p>
-                    <p className="text-xs text-zinc-600 mt-1">Configure options and click Générer</p>
+                    <p className="text-xs text-zinc-600 mt-1">Configure options and click Generate</p>
                   </div>
                 </div>
               )}
@@ -915,7 +915,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 onClick={() => setStep(2)}
                 className="text-xs text-zinc-500 hover:text-white transition-colors flex items-center gap-1 mb-2"
               >
-                <ArrowLeft size={12} /> Back to Générer
+                <ArrowLeft size={12} /> Back to Generate
               </button>
 
               {/* Selected Miniature Preview */}
@@ -940,7 +940,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 </div>
               </div>
 
-              {/* Générer Description Button */}
+              {/* Generate Description Button */}
               {mode === 'video' && (
                 <div className="glass-panel p-6 space-y-4">
                   <div className="flex items-center justify-between">
@@ -951,22 +951,22 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     <span className="text-[10px] text-zinc-600">with chapters</span>
                   </div>
                   <p className="text-xs text-zinc-500">
-                    Générer a YouTube description with chapter timestamps from your video transcript.
+                    Generate a YouTube description with chapter timestamps from your video transcript.
                   </p>
                   <button
-                    onClick={handleGénérerDescription}
+                    onClick={handleGenerateDescription}
                     disabled={isDescribing}
                     className="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-colors border border-red-500/20 disabled:opacity-50"
                   >
                     {isDescribing ? (
                       <>
                         <Loader2 size={14} className="animate-spin" />
-                        Génération...scription...
+                        Generating description...
                       </>
                     ) : (
                       <>
                         <FileText size={14} />
-                        {description ? 'Regenerate Description' : 'Générer Description'}
+                        {description ? 'Regenerate Description' : 'Generate Description'}
                       </>
                     )}
                   </button>
@@ -1000,7 +1000,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={mode === 'video'
-                    ? "Click 'Générer Description' to auto-generate with chapters, or write your own..."
+                    ? "Click 'Generate Description' to auto-generate with chapters, or write your own..."
                     : "Write your YouTube video description here..."
                   }
                   className="input-field text-sm resize-none flex-1 min-h-[500px] font-mono custom-scrollbar"
