@@ -84,7 +84,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         });
     }, [clips, startOffset]);
 
-    const [scheduling, setPlanification... useState(false);
+    const [scheduling, setScheduling] = useState(false);
     const [progress, setProgress] = useState({ current: 0, total: 0, results: [] });
     const [done, setDone] = useState(false);
 
@@ -92,7 +92,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
     const prevOpen = React.useRef(false);
     React.useEffect(() => {
         if (isOpen && !prevOpen.current) {
-            setPlanification...lse);
+            setScheduling(false);
             setDone(false);
             setProgress({ current: 0, total: 0, results: [] });
         }
@@ -107,7 +107,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         if (!uploadPostKey || !uploadUserId) return;
         if (selectedPlatforms.length === 0) return;
 
-        setPlanification...ue);
+        setScheduling(true);
         setDone(false);
         const total = schedule.length;
         setProgress({ current: 0, total, results: [] });
@@ -154,7 +154,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
         }
 
         setDone(true);
-        setPlanification...lse);
+        setScheduling(false);
     };
 
     const successCount = progress.results.filter(r => r.success).length;
