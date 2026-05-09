@@ -232,7 +232,7 @@ export default function Landing({ onLaunchApp }) {
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 tracking-tight">
             Free Open Source
-            <span className="bg-gradient-to-r from-primary via-purple-400 to-pink-500 bg-clip-text text-transparent"> Clip Generator </span>
+            <span className="bg-gradient-to-r from-primary via-purple-400 to-pink-500 bg-clip-text text-transparent"> Générateur de Clips </span>
             & AI UGC Video Creator
           </h1>
 
@@ -313,7 +313,7 @@ export default function Landing({ onLaunchApp }) {
             <div className="bg-surface/50 border border-primary/20 rounded-2xl p-8 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
               <Scissors size={28} className="text-primary mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">Clip Generator</h3>
+              <h3 className="text-xl font-bold text-white mb-2">Générateur de Clips</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-4">Turn long YouTube videos or local uploads into viral-ready 9:16 shorts. AI detects the best moments, crops to vertical with face tracking, and adds subtitles automatically.</p>
               <ul className="space-y-1.5">
                 {['AI viral moment detection', 'Smart face-tracking crop', 'Auto subtitles + hook overlays', 'AI dubbing in 30+ languages'].map((f, i) => (
@@ -324,7 +324,7 @@ export default function Landing({ onLaunchApp }) {
             <div className="bg-surface/50 border border-violet-500/20 rounded-2xl p-8 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
               <Sparkles size={28} className="text-violet-400 mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">AI Shorts</h3>
+              <h3 className="text-xl font-bold text-white mb-2">IA Shorts</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-4">Generate UGC marketing videos with AI actors for any product or business. No camera, no studio. Just describe your product and get a viral-ready video.</p>
               <ul className="space-y-1.5">
                 {['AI actor generation + lip-sync', 'Script writing from URL or description', 'B-roll + TikTok-style subtitles', 'From $0.65 per video'].map((f, i) => (
@@ -335,7 +335,7 @@ export default function Landing({ onLaunchApp }) {
             <div className="bg-surface/50 border border-pink-500/20 rounded-2xl p-8 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
               <Monitor size={28} className="text-pink-400 mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">YouTube Studio</h3>
+              <h3 className="text-xl font-bold text-white mb-2">Studio YouTube</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-4">Complete free AI YouTube toolkit. Generate thumbnails with your face, get 10 viral title suggestions with refinement chat, and auto-generate descriptions with timestamps.</p>
               <ul className="space-y-1.5">
                 {['AI thumbnail generator (with face upload)', '10 viral title suggestions + chat', 'Auto descriptions with chapters', 'Direct publish to YouTube'].map((f, i) => (

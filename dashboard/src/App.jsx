@@ -74,7 +74,7 @@ const UserProfileSelector = ({ profiles, selectedUserId, onSelect }) => {
           <div className="w-5 h-5 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-[10px] font-bold text-white">
             {selectedProfile?.username?.substring(0, 1).toUpperCase() || "U"}
           </div>
-          <span className="font-medium text-white truncate max-w-[100px]">{selectedProfile?.username || "Choisir un compte"}</span>
+          <span className="font-medium text-white truncate max-w-[100px]">{selectedProfile?.username || "Select User"}</span>
         </span>
         <ChevronDown size={14} className={`text-zinc-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -312,10 +312,10 @@ function App() {
           setUploadUserId(data.profiles[0].username);
         }
       } else {
-        alert("Aucun profil trouvé pour cette clé API.");
+        alert("No profiles found for this API Key.");
       }
     } catch (e) {
-      alert("Erreur lors de la récupération des profils. Vérifiez la clé.");
+      alert("Error fetching User Profiles. Please check key.");
       console.error(e);
     }
   };
@@ -326,7 +326,7 @@ function App() {
       return;
     }
     setStatus('processing');
-    setLogs(["Démarrage du traitement..."]);
+    setLogs(["Starting process..."]);
     setResults(null);
     setProcessingMedia(data);
 
@@ -409,7 +409,7 @@ function App() {
           className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-colors ${activeTab === 'thumbnails' ? 'bg-primary/10 text-primary' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
           <Image size={20} />
-          <span className="font-medium hidden lg:block">YouTube Studio</span>
+          <span className="font-medium hidden lg:block">Studio YouTube</span>
         </button>
 
         {/* <button
@@ -424,7 +424,7 @@ function App() {
           onClick={() => setActiveTab('settings')}
           className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-colors ${activeTab === 'settings' ? 'bg-primary/10 text-primary' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`}
         >
-          <Paramètres size={20} />
+          <Settings size={20} />
           <span className="font-medium hidden lg:block">Paramètres</span>
         </button>
       </nav>
@@ -496,7 +496,7 @@ function App() {
 
             {!apiKey && (
               <span className="text-xs text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-                API Key Missing
+                Clé API manquante
               </span>
             )}
           </div>
@@ -507,8 +507,8 @@ function App() {
           <div className="mx-6 mt-2 p-3 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-between animate-[fadeIn_0.3s_ease-out] shrink-0">
             <div className="flex items-center gap-2 text-sm text-primary">
               <RotateCcw size={16} />
-              <span className="font-medium">Session recovered</span>
-              <span className="text-zinc-400 text-xs">Your previous work has been restored.</span>
+              <span className="font-medium">Session restaurée</span>
+              <span className="text-zinc-400 text-xs">Votre travail précédent a été restauré.</span>
             </div>
             <button onClick={() => setSessionRecovered(false)} className="text-zinc-500 hover:text-white transition-colors">
               <X size={14} />
@@ -519,13 +519,13 @@ function App() {
         {/* Main Workspace */}
         <div className="flex-1 overflow-hidden relative">
 
-          {/* View: Paramètres */}
+          {/* View: Settings */}
           {activeTab === 'settings' && (
             <div className="h-full overflow-y-auto p-8 max-w-2xl mx-auto animate-[fadeIn_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-8">
                 <h1 className="text-2xl font-bold">Paramètres</h1>
                 <div className="px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-[10px] text-green-400 font-medium flex items-center gap-2">
-                  <Shield size={12} /> Confidentialité : les clés restent dans votre navigateur (envoyées au backend uniquement pour traitement)
+                  <Shield size={12} /> Privacy: keys only live in your browser (sent to backend just to process)
                 </div>
               </div>
               <KeyInput onKeySet={setApiKey} savedKey={apiKey} />
@@ -533,7 +533,7 @@ function App() {
               <div className="glass-panel p-6 mt-8">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold">Intégration Réseaux Sociaux</h2>
-                  <span className="text-[10px] bg-white/5 border border-white/5 px-2 py-0.5 rounded text-zinc-500 uppercase tracking-wider">Optional</span>
+                  <span className="text-[10px] bg-white/5 border border-white/5 px-2 py-0.5 rounded text-zinc-500 uppercase tracking-wider">Optionnel</span>
                 </div>
                 <p className="text-xs text-zinc-500 mb-6 leading-relaxed">
                   Automatically publish your clips to TikTok, Instagram Reels, and YouTube Shorts via <strong>Upload-Post</strong>.
@@ -551,28 +551,28 @@ function App() {
                       placeholder="ey..."
                     />
                     <button onClick={fetchUserProfiles} className="btn-primary py-2 px-4 text-sm">
-                      Connect
+                      Connecter
                     </button>
                   </div>
                   <p className="text-xs text-zinc-500 leading-relaxed">
-                    Connectez votre compte Upload-Post pour publier en un clic.
+                    Connect your Upload-Post account to enable one-click publishing.
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <a href="https://app.upload-post.com/login" target="_blank" rel="noopener noreferrer" className="p-2 border border-white/5 rounded-lg hover:bg-white/5 transition-colors flex flex-col gap-1">
                         <span className="text-zinc-400 font-medium">1. Login</span>
-                        <span className="text-[10px] text-zinc-600">Créer un compte</span>
+                        <span className="text-[10px] text-zinc-600">Register account</span>
                       </a>
                       <a href="https://app.upload-post.com/manage-users" target="_blank" rel="noopener noreferrer" className="p-2 border border-white/5 rounded-lg hover:bg-white/5 transition-colors flex flex-col gap-1">
                         <span className="text-zinc-400 font-medium">2. Profiles</span>
-                        <span className="text-[10px] text-zinc-600">Créer et Connecter</span>
+                        <span className="text-[10px] text-zinc-600">Create & Connect</span>
                       </a>
                       <a href="https://app.upload-post.com/api-keys" target="_blank" rel="noopener noreferrer" className="p-2 border border-white/5 rounded-lg hover:bg-white/5 transition-colors flex flex-col gap-1">
                         <span className="text-zinc-400 font-medium">3. API Key</span>
-                        <span className="text-[10px] text-zinc-600">Générer la clé</span>
+                        <span className="text-[10px] text-zinc-600">Generate key</span>
                       </a>
                     </div>
                     <br />
                     <span className="text-zinc-600 italic">
-                      Les clés sont stockées uniquement dans votre navigateur. They are sent to the backend only to process your request, never stored server-side.
+                      Keys are only stored in your browser. They are sent to the backend only to process your request, never stored server-side.
                     </span>
                   </p>
                 </div>
@@ -581,7 +581,7 @@ function App() {
               <div className="glass-panel p-6 mt-8">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold">Traduction Vidéo</h2>
-                  <span className="text-[10px] bg-white/5 border border-white/5 px-2 py-0.5 rounded text-zinc-500 uppercase tracking-wider">Optional</span>
+                  <span className="text-[10px] bg-white/5 border border-white/5 px-2 py-0.5 rounded text-zinc-500 uppercase tracking-wider">Optionnel</span>
                 </div>
                 <p className="text-xs text-zinc-500 mb-6 leading-relaxed">
                   Translate your clips to different languages using <strong>ElevenLabs</strong> AI dubbing.
@@ -601,12 +601,12 @@ function App() {
                       onClick={() => {
                         if (elevenLabsKey) {
                           localStorage.setItem('elevenLabsKey_v1', encrypt(elevenLabsKey));
-                          alert('Clé API ElevenLabs saved!');
+                          alert('ElevenLabs API Key saved!');
                         }
                       }}
                       className="btn-primary py-2 px-4 text-sm"
                     >
-                      Save
+                      Sauvegarder
                     </button>
                   </div>
                   <p className="text-xs text-zinc-500 leading-relaxed">
@@ -618,12 +618,12 @@ function App() {
                       </a>
                       <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener noreferrer" className="p-2 border border-white/5 rounded-lg hover:bg-white/5 transition-colors flex flex-col gap-1">
                         <span className="text-zinc-400 font-medium">2. API Key</span>
-                        <span className="text-[10px] text-zinc-600">Générer la clé</span>
+                        <span className="text-[10px] text-zinc-600">Generate key</span>
                       </a>
                     </div>
                     <br />
                     <span className="text-zinc-600 italic">
-                      Les clés sont stockées uniquement dans votre navigateur. They are sent to the backend only to process your request, never stored server-side.
+                      Keys are only stored in your browser. They are sent to the backend only to process your request, never stored server-side.
                     </span>
                   </p>
                 </div>
@@ -631,8 +631,8 @@ function App() {
 
               <div className="glass-panel p-6 mt-8">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold">IA Shorts (UGC Videos)</h2>
-                  <span className="text-[10px] bg-violet-500/10 border border-violet-500/20 px-2 py-0.5 rounded text-violet-400 uppercase tracking-wider">New</span>
+                  <h2 className="text-lg font-semibold">AI Shorts (UGC Videos)</h2>
+                  <span className="text-[10px] bg-violet-500/10 border border-violet-500/20 px-2 py-0.5 rounded text-violet-400 uppercase tracking-wider">Nouveau</span>
                 </div>
                 <p className="text-xs text-zinc-500 mb-6 leading-relaxed">
                   Generate UGC-style videos with AI actors for any product or business using <strong>fal.ai</strong>.
@@ -652,12 +652,12 @@ function App() {
                       onClick={() => {
                         if (falKey) {
                           localStorage.setItem('falKey_v1', encrypt(falKey));
-                          alert('Clé API fal.ai saved!');
+                          alert('fal.ai API Key saved!');
                         }
                       }}
                       className="btn-primary py-2 px-4 text-sm"
                     >
-                      Save
+                      Sauvegarder
                     </button>
                   </div>
                   <p className="text-xs text-zinc-500 leading-relaxed">
@@ -669,12 +669,12 @@ function App() {
                       </a>
                       <a href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener noreferrer" className="p-2 border border-white/5 rounded-lg hover:bg-white/5 transition-colors flex flex-col gap-1">
                         <span className="text-zinc-400 font-medium">2. API Key</span>
-                        <span className="text-[10px] text-zinc-600">Générer la clé</span>
+                        <span className="text-[10px] text-zinc-600">Generate key</span>
                       </a>
                     </div>
                     <br />
                     <span className="text-zinc-600 italic">
-                      Les clés sont stockées uniquement dans votre navigateur. Sent to backend only to process requests.
+                      Keys are only stored in your browser. Sent to backend only to process requests.
                     </span>
                   </p>
                 </div>
@@ -687,7 +687,7 @@ function App() {
             <SaaShortsTab geminiApiKey={apiKey} elevenLabsKey={elevenLabsKey} falKey={falKey} uploadPostKey={uploadPostKey} uploadUserId={uploadUserId} />
           )}
 
-          {/* View: Galerie UGC */}
+          {/* View: UGC Gallery */}
           {activeTab === 'ugc-gallery' && (
             <UGCGallery />
           )}
@@ -786,7 +786,7 @@ function App() {
               <div className={`${status === 'complete' ? 'w-full md:w-[70%] lg:w-[75%]' : 'w-full md:w-[45%] lg:w-[40%]'} h-full flex flex-col bg-background p-6 transition-all duration-700 ease-in-out`}>
                 <h2 className="text-lg font-semibold mb-6 flex items-center gap-2 shrink-0">
                   <Sparkles className="text-yellow-400" size={20} />
-                  Shorts Générés
+                  Generated Shorts
                   {results?.clips?.length > 0 && (
                     <span className="text-xs bg-white/10 text-white px-2 py-0.5 rounded-full ml-auto">
                       {results.clips.length} Clips
@@ -871,7 +871,7 @@ function App() {
             </div>
             <input
               type="text"
-              placeholder="Collez votre clé API Gemini ici..."
+              placeholder="Paste your Gemini API key here..."
               className="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.target.value.trim()) {
@@ -889,9 +889,9 @@ function App() {
               </p>
               <ol className="text-xs text-zinc-400 space-y-1 list-decimal list-inside">
                 <li>Register at <a href="https://app.upload-post.com/login" target="_blank" rel="noopener noreferrer" className="text-violet-400 underline">app.upload-post.com</a></li>
-                <li>Connect your TikTok, Instagram, or YouTube accounts</li>
-                <li>Go to API Keys and generate one</li>
-                <li>Paste it in Paramètres — done!</li>
+                <li>Connectez vos comptes TikTok, Instagram ou YouTube</li>
+                <li>Allez sur API Keys et générez-en une</li>
+                <li>Collez-la dans Paramètres — terminé !</li>
               </ol>
             </div>
 
@@ -906,7 +906,7 @@ function App() {
                 onClick={() => { setShowKeyModal(false); setActiveTab('settings'); }}
                 className="flex-1 text-sm text-white py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition-colors font-medium"
               >
-                Go to Paramètres
+                Aller aux Paramètres
               </button>
             </div>
           </div>

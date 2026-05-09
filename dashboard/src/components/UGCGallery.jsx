@@ -124,7 +124,7 @@ function AvatarCard({ avatar, copied, onCopy }) {
             <button
               onClick={() => onCopy(avatar.description, `avatar-${avatar.key}`)}
               className="absolute top-0 right-0 p-0.5 text-zinc-600 hover:text-zinc-300"
-              title="Copier le prompt"
+              title="Copy prompt"
             >
               {copied === `avatar-${avatar.key}` ? <Check size={9} /> : <Copy size={9} />}
             </button>
@@ -137,7 +137,7 @@ function AvatarCard({ avatar, copied, onCopy }) {
           download
           className="block text-center text-[9px] bg-white/5 hover:bg-white/10 text-zinc-400 py-1 rounded-md transition-colors"
         >
-          <Download size={9} className="inline mr-0.5" />Download
+          <Download size={9} className="inline mr-0.5" />Télécharger
         </a>
       </div>
     </div>
@@ -198,7 +198,7 @@ function VideoCard({ video, copied, onCopy }) {
       </div>
 
       <div className="p-2 space-y-1">
-        <h3 className="text-[11px] font-semibold text-zinc-200 truncate">{video.title || 'Sans titre'}</h3>
+        <h3 className="text-[11px] font-semibold text-zinc-200 truncate">{video.title || 'Untitled'}</h3>
         <p className="text-[9px] text-zinc-500">
           {video.duration?.toFixed(0)}s · ${video.cost_estimate?.total?.toFixed(2) || '?'}
         </p>
@@ -208,7 +208,7 @@ function VideoCard({ video, copied, onCopy }) {
             <button
               onClick={() => onCopy(`${caption}\n${hashtags}`, `caption-${video.video_id}`)}
               className="absolute top-0 right-0 p-0.5 text-zinc-600 hover:text-zinc-300"
-              title="Copier la légende"
+              title="Copy caption"
             >
               {copied === `caption-${video.video_id}` ? <Check size={9} /> : <Copy size={9} />}
             </button>
@@ -220,7 +220,7 @@ function VideoCard({ video, copied, onCopy }) {
             download
             className="flex-1 text-center text-[9px] bg-white/5 hover:bg-white/10 text-zinc-400 py-1 rounded-md transition-colors"
           >
-            <Download size={9} className="inline mr-0.5" />Download
+            <Download size={9} className="inline mr-0.5" />Télécharger
           </a>
           <a
             href={getApiUrl(`/video/${video.video_id}`)}
@@ -228,7 +228,7 @@ function VideoCard({ video, copied, onCopy }) {
             rel="noopener noreferrer"
             className="flex-1 text-center text-[9px] bg-violet-500/10 hover:bg-violet-500/20 text-violet-400 py-1 rounded-md transition-colors"
           >
-            <ExternalLink size={9} className="inline mr-0.5" />View
+            <ExternalLink size={9} className="inline mr-0.5" />Voir
           </a>
         </div>
       </div>

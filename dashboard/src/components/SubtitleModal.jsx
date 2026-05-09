@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Type, Loader2 } from 'lucide-react';
 import { getApiUrl } from '../config';
-import RemotionAperçu from './RemotionAperçu';
+import RemotionPreview from './RemotionPreview';
 
 const FONT_OPTIONS = [
     { value: 'Verdana', label: 'Verdana' },
@@ -32,11 +32,11 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
     const [position, setPosition] = useState('bottom');
     const [fontSize, setFontSize] = useState(24);
     const [fontName, setFontName] = useState('Verdana');
-    const [fontCouleur, setFontCouleur] = useState('#FFFFFF');
-    const [highlightCouleur, setHighlightCouleur] = useState('#FFDD00');
-    const [borderCouleur, setBorderCouleur] = useState('#000000');
+    const [fontColor, setFontColor] = useState('#FFFFFF');
+    const [highlightColor, setHighlightColor] = useState('#FFDD00');
+    const [borderColor, setBorderColor] = useState('#000000');
     const [borderWidth, setBorderWidth] = useState(2);
-    const [bgCouleur, setBgCouleur] = useState('#000000');
+    const [bgColor, setBgColor] = useState('#000000');
     const [bgOpacity, setBgOpacity] = useState(0.0);
     const [animation, setAnimation] = useState('pop');
     const [showTextEditor, setShowTextEditor] = useState(false);
@@ -47,7 +47,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
     const [editableText, setEditableText] = useState('');
     const [durationSec, setDurationSec] = useState(30);
     const [captionsLoading, setCaptionsLoading] = useState(false);
-    const [useRemotionAperçu, setUseRemotionAperçu] = useState(false);
+    const [useRemotionPreview, setUseRemotionPreview] = useState(false);
 
     // Fetch word-level captions when modal opens
     useEffect(() => {
@@ -62,12 +62,12 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                     setOriginalCaptions(data.captions);
                     setEditableText(data.captions.map(c => c.text).join(' '));
                     setDurationSec(data.durationSec || 30);
-                    setUseRemotionAperçu(true);
+                    setUseRemotionPreview(true);
                 } else {
-                    setUseRemotionAperçu(false);
+                    setUseRemotionPreview(false);
                 }
             })
-            .catch(() => setUseRemotionAperçu(false))
+            .catch(() => setUseRemotionPreview(false))
             .finally(() => setCaptionsLoading(false));
     }, [isOpen, jobId, clipIndex]);
 
@@ -102,11 +102,11 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
         style: {
             fontFamily: fontName,
             fontSize: fontSize * 2.2, // Scale up for 1080p (modal fontSize is for small preview)
-            fontCouleur,
-            highlightCouleur,
-            borderCouleur,
+            fontColor,
+            highlightColor,
+            borderColor,
             borderWidth: borderWidth * 1.5,
-            bgCouleur,
+            bgColor,
             bgOpacity,
             animation,
         },
@@ -114,7 +114,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
 
     // Fallback: static CSS preview (same as original)
     const bw = Math.max(borderWidth, 0);
-    const bc = borderCouleur;
+    const bc = borderColor;
     const outlineShadow = bw > 0 ? [
         `-${bw}px -${bw}px 0 ${bc}`, `${bw}px -${bw}px 0 ${bc}`,
         `-${bw}px ${bw}px 0 ${bc}`, `${bw}px ${bw}px 0 ${bc}`,
@@ -122,9 +122,9 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
         `-${bw}px 0 0 ${bc}`, `${bw}px 0 0 ${bc}`,
     ].join(', ') : 'none';
 
-    const fallbackAperçuStyle = {
+    const fallbackPreviewStyle = {
         fontFamily: fontName,
-        color: fontCouleur,
+        color: fontColor,
         fontSize: '20px',
         fontWeight: 'bold',
         maxWidth: '85%',
@@ -134,7 +134,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
         lineHeight: '1.3',
         ...(bgOpacity > 0
             ? {
-                backgroundCouleur: `${bgCouleur}${Math.round(bgOpacity * 255).toString(16).padStart(2, '0')}`,
+                backgroundColor: `${bgColor}${Math.round(bgOpacity * 255).toString(16).padStart(2, '0')}`,
                 textShadow: 'none',
             }
             : { textShadow: outlineShadow }
@@ -151,15 +151,15 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                     <X size={20} />
                 </button>
 
-                {/* Left: Aperçu */}
+                {/* Left: Preview */}
                 <div className="flex-1 flex flex-col items-center justify-center bg-black rounded-lg border border-white/5 overflow-hidden relative aspect-[9/16] max-h-[600px]">
                     {captionsLoading ? (
                         <div className="flex items-center gap-2 text-zinc-400">
                             <Loader2 size={16} className="animate-spin" />
                             <span className="text-sm">Loading preview...</span>
                         </div>
-                    ) : useRemotionAperçu ? (
-                        <RemotionAperçu
+                    ) : useRemotionPreview ? (
+                        <RemotionPreview
                             videoUrl={videoUrl}
                             durationInSeconds={durationSec}
                             subtitles={subtitleConfig}
@@ -173,7 +173,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                                 ${position === 'middle' ? 'top-0 bottom-0' : ''}
                                 ${position === 'bottom' ? 'bottom-20' : ''}
                             `}>
-                                <span style={fallbackAperçuStyle}>
+                                <span style={fallbackPreviewStyle}>
                                     This is how your subtitles<br/>will appear on the video
                                 </span>
                             </div>
@@ -184,7 +184,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                 {/* Right: Controls */}
                 <div className="w-full md:w-80 flex flex-col">
                     <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2 shrink-0">
-                        <Type className="text-primary" /> Auto Sous-titres
+                        <Type className="text-primary" /> Auto Subtitles
                     </h3>
 
                     <div className="space-y-5 flex-1 overflow-y-auto custom-scrollbar pr-1">
@@ -221,7 +221,7 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                         </div>
 
                         {/* Editable Transcript (collapsible) */}
-                        {useRemotionAperçu && (
+                        {useRemotionPreview && (
                             <div>
                                 <button
                                     type="button"
@@ -257,36 +257,36 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                             </select>
                         </div>
 
-                        {/* Text Couleur */}
+                        {/* Text Color */}
                         <div>
-                            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 block">Text Couleur</label>
+                            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 block">Text Color</label>
                             <div className="flex flex-wrap gap-2">
                                 {COLOR_PRESETS.map((c) => (
                                     <button
                                         key={c.color}
-                                        onClick={() => setFontCouleur(c.color)}
-                                        className={`w-7 h-7 rounded-full border-2 transition-all ${fontCouleur === c.color ? 'border-white scale-110' : 'border-white/20 hover:border-white/50'}`}
-                                        style={{ backgroundCouleur: c.color }}
+                                        onClick={() => setFontColor(c.color)}
+                                        className={`w-7 h-7 rounded-full border-2 transition-all ${fontColor === c.color ? 'border-white scale-110' : 'border-white/20 hover:border-white/50'}`}
+                                        style={{ backgroundColor: c.color }}
                                         title={c.label}
                                     />
                                 ))}
                                 <label className="w-7 h-7 rounded-full border-2 border-dashed border-white/20 cursor-pointer flex items-center justify-center hover:border-white/50 transition-all overflow-hidden relative" title="Custom color">
                                     <span className="text-[10px] text-zinc-400">+</span>
-                                    <input type="color" value={fontCouleur} onChange={(e) => setFontCouleur(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
+                                    <input type="color" value={fontColor} onChange={(e) => setFontColor(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
                                 </label>
                             </div>
                         </div>
 
-                        {/* Highlight Couleur (new) */}
+                        {/* Highlight Color (new) */}
                         <div>
-                            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 block">Highlight Couleur</label>
+                            <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 block">Highlight Color</label>
                             <div className="flex flex-wrap gap-2">
                                 {[{ color: '#FFDD00', label: 'Gold' }, { color: '#FF4444', label: 'Red' }, { color: '#00FF88', label: 'Green' }, { color: '#00BBFF', label: 'Blue' }, { color: '#FF69B4', label: 'Pink' }].map((c) => (
                                     <button
                                         key={c.color}
-                                        onClick={() => setHighlightCouleur(c.color)}
-                                        className={`w-7 h-7 rounded-full border-2 transition-all ${highlightCouleur === c.color ? 'border-white scale-110' : 'border-white/20 hover:border-white/50'}`}
-                                        style={{ backgroundCouleur: c.color }}
+                                        onClick={() => setHighlightColor(c.color)}
+                                        className={`w-7 h-7 rounded-full border-2 transition-all ${highlightColor === c.color ? 'border-white scale-110' : 'border-white/20 hover:border-white/50'}`}
+                                        style={{ backgroundColor: c.color }}
                                         title={c.label}
                                     />
                                 ))}
@@ -298,8 +298,8 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                             <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2 block">Border</label>
                             <div className="flex items-center gap-3">
                                 <label className="relative w-8 h-8 rounded-lg border border-white/10 cursor-pointer overflow-hidden shrink-0" title="Border color">
-                                    <div className="w-full h-full" style={{ backgroundCouleur: borderCouleur }} />
-                                    <input type="color" value={borderCouleur} onChange={(e) => setBorderCouleur(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
+                                    <div className="w-full h-full" style={{ backgroundColor: borderColor }} />
+                                    <input type="color" value={borderColor} onChange={(e) => setBorderColor(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
                                 </label>
                                 <div className="flex-1">
                                     <input
@@ -311,17 +311,17 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                                         className="w-full accent-primary"
                                     />
                                     <div className="flex justify-between text-[10px] text-zinc-500">
-                                        <span>None</span>
+                                        <span>Aucune</span>
                                         <span>Thick</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Fond Box */}
+                        {/* Background Box */}
                         <div>
                             <div className="flex items-center justify-between mb-2">
-                                <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Fond Box</label>
+                                <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Background Box</label>
                                 <label className="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" checked={bgOpacity > 0} onChange={(e) => setBgOpacity(e.target.checked ? 0.5 : 0)} className="sr-only peer" />
                                     <div className="w-8 h-4 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0px] after:left-[0px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
@@ -330,9 +330,9 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
                             {bgOpacity > 0 && (
                                 <div className="space-y-3 animate-[fadeIn_0.2s_ease-out]">
                                     <div className="flex items-center gap-3">
-                                        <label className="relative w-8 h-8 rounded-lg border border-white/10 cursor-pointer overflow-hidden shrink-0" title="Fond color">
-                                            <div className="w-full h-full" style={{ backgroundCouleur: bgCouleur }} />
-                                            <input type="color" value={bgCouleur} onChange={(e) => setBgCouleur(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
+                                        <label className="relative w-8 h-8 rounded-lg border border-white/10 cursor-pointer overflow-hidden shrink-0" title="Background color">
+                                            <div className="w-full h-full" style={{ backgroundColor: bgColor }} />
+                                            <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
                                         </label>
                                         <div className="flex-1">
                                             <input
@@ -356,15 +356,15 @@ export default function SubtitleModal({ isOpen, onClose, onGenerate, isProcessin
 
                     <button
                         onClick={() => onGenerate({
-                            position, fontSize, fontName, fontCouleur, borderCouleur, borderWidth, bgCouleur, bgOpacity,
+                            position, fontSize, fontName, fontColor, borderColor, borderWidth, bgColor, bgOpacity,
                             // Remotion data
-                            remotion: useRemotionAperçu ? subtitleConfig : null,
+                            remotion: useRemotionPreview ? subtitleConfig : null,
                         })}
                         disabled={isProcessing}
                         className="w-full py-3 mt-4 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-black font-bold rounded-xl shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shrink-0"
                     >
                         {isProcessing ? <Loader2 size={20} className="animate-spin" /> : <Type size={20} />}
-                        {isProcessing ? 'Génération...' : 'Generate Sous-titres'}
+                        {isProcessing ? 'Generating...' : 'Generate Subtitles'}
                     </button>
                 </div>
             </div>

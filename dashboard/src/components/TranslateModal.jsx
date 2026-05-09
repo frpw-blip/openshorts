@@ -108,7 +108,7 @@ export default function TranslateModal({ isOpen, onClose, onTranslate, isProcess
                 {/* Info */}
                 <div className="mb-6 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
                     <p className="text-xs text-green-400">
-                        L'audio sera doublé avec une voix IA dans la langue choisie, en respectant les caractéristiques vocales d'origine.
+                        The audio will be dubbed with AI-generated voice in the selected language, matching the original speaker's characteristics.
                     </p>
                 </div>
 

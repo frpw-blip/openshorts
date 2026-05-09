@@ -34,7 +34,7 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
         // Stop Sync: Pause
         videoRef.current.pause();
 
-        // If Analyse Terminée and we just stopped syncing (paused clip), we might want to return to ambient loop?
+        // If Analysis Complete and we just stopped syncing (paused clip), we might want to return to ambient loop?
         // User issue: "ahora el video loop original que sale oscurito ahora bien pero es una imagen estatica no se está reproduciendo el video en bucle como antes"
         // This means when NOT synced, it should loop.
         
@@ -225,8 +225,8 @@ const ProcessingAnimation = ({ media, isComplete, syncedTime, isSyncedPlaying, s
       {!isSyncedPlaying && !isComplete && (
           <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-30 flex justify-between items-end border-t border-white/5">
               <div className="font-mono text-[10px] text-primary/80 space-y-1">
-                 <div className="flex items-center gap-2"><Activity size={10} className="animate-bounce" /> > THREAD_ANALYSE_01 : ACTIF</div>
-                 <div className="flex items-center gap-2"><Radio size={10} /> > TRANSCRIPTION_AUDIO : EN COURS</div>
+                 <div className="flex items-center gap-2"><Activity size={10} className="animate-bounce" /> > ANALYSIS_THREAD_01: ACTIVE</div>
+                 <div className="flex items-center gap-2"><Radio size={10} /> > AUDIO_TRANSCRIPT: PROCESSING</div>
               </div>
               <div className="flex gap-1">
                  <div className="w-1 h-3 bg-primary/40 animate-[pulse_0.5s_infinite]"></div>

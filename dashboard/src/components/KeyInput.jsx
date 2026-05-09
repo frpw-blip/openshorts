@@ -53,7 +53,7 @@ export default function KeyInput({ onKeySet, savedKey }) {
                         : 'bg-primary hover:bg-blue-600 text-white shadow-lg shadow-primary/20'
                         }`}
                 >
-                    {isSaved ? <><Check size={18} /> Prêt</> : 'Enregistrer'}
+                    {isSaved ? <><Check size={18} /> Prêt</> : 'Set Key'}
                 </button>
             </div>
             <p className="mt-3 text-xs text-zinc-500">
@@ -65,7 +65,7 @@ export default function KeyInput({ onKeySet, savedKey }) {
                     rel="noopener noreferrer"
                     className="text-primary hover:underline mt-1 inline-block"
                 >
-                    Get your free Clé API Gemini here →
+                    Obtenez votre clé API Gemini gratuite ici →
                 </a>
             </p>
         </div>

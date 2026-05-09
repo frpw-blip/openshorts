@@ -86,7 +86,7 @@ export default function Gallery() {
         return (
             <div className="h-full flex flex-col items-center justify-center text-red-400 p-6">
                 <AlertCircle size={32} className="mb-4" />
-                <p>Erreur lors du chargement : {error}</p>
+                <p>Error loading gallery: {error}</p>
                 <button
                     onClick={() => {
                         setError(null);

@@ -177,7 +177,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
                         <Calendar size={20} className="text-white" />
                     </div>
                     <div>
-                        <h3 className="text-lg font-bold text-white">Programar Semana</h3>
+                        <h3 className="text-lg font-bold text-white">Planifier la Semaine</h3>
                         <p className="text-xs text-zinc-500">{clips?.length || 0} clips &middot; 1 por día</p>
                     </div>
                 </div>
@@ -350,7 +350,7 @@ export default function ScheduleWeekModal({ isOpen, onClose, clips, jobId, uploa
                         disabled={scheduling}
                         className="flex-1 py-3 bg-white/5 hover:bg-white/10 text-zinc-300 rounded-xl font-medium transition-colors disabled:opacity-50"
                     >
-                        {done ? 'Cerrar' : 'Annulerar'}
+                        {done ? 'Cerrar' : 'Cancelar'}
                     </button>
                     {!done ? (
                         <button

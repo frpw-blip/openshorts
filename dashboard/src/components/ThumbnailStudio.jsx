@@ -1,8 +1,8 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { Upload, Image, Loader2, Send, Check, Télécharger, ArrowRight, ArrowLeft, Sparkles, Video, Type, X, Plus, MessageSquare, FileText, Youtube, AlertCircle, CheckCircle2, Settings } from 'lucide-react';
+import { Upload, Image, Loader2, Send, Check, Download, ArrowRight, ArrowLeft, Sparkles, Video, Type, X, Plus, MessageSquare, FileText, Youtube, AlertCircle, CheckCircle2, Settings } from 'lucide-react';
 import { getApiUrl } from '../config';
 
-const STEPS = ['Input', 'Titles', 'Generate', 'Description', 'Publier'];
+const STEPS = ['Input', 'Titles', 'Generate', 'Description', 'Publish'];
 
 function StepIndicator({ currentStep }) {
   return (
@@ -92,7 +92,7 @@ function DragDropZone({ label, accept, onFile, file, onClear, icon: Icon }) {
   );
 }
 
-export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUserId }) {
+export default function ThumbnailStudio({ geminiApiKey, uploadPostKey, uploadUserId }) {
   // Step management
   const [step, setStep] = useState(0);
   const [mode, setMode] = useState(null); // 'video' or 'manual'
@@ -115,18 +115,18 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
   const [faceImage, setFaceImage] = useState(null);
   const [bgImage, setBgImage] = useState(null);
   const [extraPrompt, setExtraPrompt] = useState('');
-  const [thumbnailCount, setMiniatureCount] = useState(3);
+  const [thumbnailCount, setThumbnailCount] = useState(3);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedMiniatures, setGeneratedMiniatures] = useState([]);
+  const [generatedThumbnails, setGeneratedThumbnails] = useState([]);
 
   // Description state
   const [description, setDescription] = useState('');
   const [isDescribing, setIsDescribing] = useState(false);
 
-  // Step 4 (Publier) state
-  const [selectedMiniature, setSelectedMiniature] = useState(null);
-  const [isPubliering, setIsPubliering] = useState(false);
-  const [publishResult, setPublierResult] = useState(null);
+  // Step 4 (Publish) state
+  const [selectedThumbnail, setSelectedThumbnail] = useState(null);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishResult, setPublishResult] = useState(null);
 
   // Background preprocessing state
   const [preprocessSessionId, setPreprocessSessionId] = useState(null);
@@ -163,7 +163,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  // --- Step 1: Analyser la Vidéo ---
+  // --- Step 1: Analyze Video ---
   const handleAnalyze = async () => {
     if (!geminiApiKey) return alert('Please set your Gemini API key in Settings first.');
     setIsAnalyzing(true);
@@ -201,7 +201,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
       }]);
       setStep(1);
     } catch (e) {
-      alert(`Analyse échouée : ${e.message}`);
+      alert(`Analysis failed: ${e.message}`);
     } finally {
       setIsAnalyzing(false);
     }
@@ -273,14 +273,14 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  // --- Step 3: Generate Miniatures ---
+  // --- Step 3: Generate Thumbnails ---
   const handleGenerate = async () => {
     if (!geminiApiKey) return alert('Please set your Gemini API key in Settings first.');
     const finalTitle = selectedTitle || manualTitle;
     if (!finalTitle) return alert('Please select or enter a title first.');
 
     setIsGenerating(true);
-    setGeneratedMiniatures([]);
+    setGeneratedThumbnails([]);
 
     try {
       const formData = new FormData();
@@ -306,7 +306,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
       if (!data.thumbnails || data.thumbnails.length === 0) {
         throw new Error('No thumbnails were generated. Your Gemini API key may not have access to image generation.');
       }
-      setGeneratedMiniatures(data.thumbnails);
+      setGeneratedThumbnails(data.thumbnails);
     } catch (e) {
       alert(`Generation failed: ${e.message}`);
     } finally {
@@ -314,7 +314,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  const handleTélécharger = async (url) => {
+  const handleDownload = async (url) => {
     try {
       const response = await fetch(getApiUrl(url));
       const blob = await response.blob();
@@ -364,22 +364,22 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     }
   };
 
-  // --- Publier to YouTube ---
-  const handlePublier = async () => {
+  // --- Publish to YouTube ---
+  const handlePublish = async () => {
     if (!uploadPostKey || !uploadUserId) return alert('Please configure your Upload-Post API key and user in Settings first.');
     const finalTitle = selectedTitle || manualTitle;
     if (!finalTitle) return alert('No title selected.');
-    if (!selectedMiniature) return alert('Please select a thumbnail first.');
+    if (!selectedThumbnail) return alert('Please select a thumbnail first.');
     if (!description) return alert('Please generate or write a description first.');
 
-    setIsPubliering(true);
-    setPublierResult(null);
+    setIsPublishing(true);
+    setPublishResult(null);
     try {
       const formData = new FormData();
       formData.append('session_id', sessionId);
       formData.append('title', finalTitle);
       formData.append('description', description);
-      formData.append('thumbnail_url', selectedMiniature);
+      formData.append('thumbnail_url', selectedThumbnail);
       formData.append('api_key', uploadPostKey);
       formData.append('user_id', uploadUserId);
 
@@ -406,7 +406,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
 
             if (statusData.status === 'done') {
               clearInterval(interval);
-              setPublierResult({ success: true, data: statusData.result });
+              setPublishResult({ success: true, data: statusData.result });
               resolve();
             } else if (statusData.status === 'failed') {
               clearInterval(interval);
@@ -421,9 +421,9 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
       });
 
     } catch (e) {
-      setPublierResult({ success: false, error: e.message });
+      setPublishResult({ success: false, error: e.message });
     } finally {
-      setIsPubliering(false);
+      setIsPublishing(false);
     }
   };
 
@@ -440,12 +440,12 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
     setFaceImage(null);
     setBgImage(null);
     setExtraPrompt('');
-    setGeneratedMiniatures([]);
+    setGeneratedThumbnails([]);
     setDescription('');
     setIsDescribing(false);
-    setSelectedMiniature(null);
-    setIsPubliering(false);
-    setPublierResult(null);
+    setSelectedThumbnail(null);
+    setIsPublishing(false);
+    setPublishResult(null);
     setPreprocessSessionId(null);
     setIsPreprocessing(false);
     setRecommended([]);
@@ -464,7 +464,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
           </h1>
           {step > 0 && (
             <button onClick={handleReset} className="text-xs text-zinc-500 hover:text-white transition-colors flex items-center gap-1">
-              <Plus size={12} /> New Project
+              <Plus size={12} /> Nouveau projet
             </button>
           )}
         </div>
@@ -477,8 +477,8 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
           <div className="mb-6 p-5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-start gap-3">
             <AlertCircle size={20} className="text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-amber-300">Gemini API Key Required</p>
-              <p className="text-xs text-amber-400/70 mt-1">Studio YouTube requires a Google Gemini API key to function. Please configure it in the <strong>Settings</strong> tab before using this feature. Gemini's free tier includes 1,500 requests per day.</p>
+              <p className="text-sm font-semibold text-amber-300">Clé API Gemini Requise</p>
+              <p className="text-xs text-amber-400/70 mt-1">YouTube Studio requires a Google Gemini API key to function. Please configure it in the <strong>Paramètres</strong> tab before using this feature. Gemini's free tier includes 1,500 requests per day.</p>
             </div>
           </div>
         )}
@@ -533,7 +533,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 ) : (
                   <>
                     <Sparkles size={16} />
-                    Analyser & Obtenir les Titres
+                    Analyser et Obtenir les Titres
                   </>
                 )}
               </button>
@@ -597,7 +597,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     className="w-full btn-primary py-3 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <ArrowRight size={16} />
-                    Continue to Miniatures
+                    Continue to Thumbnails
                   </button>
                 </div>
               ) : (
@@ -717,7 +717,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
           </div>
         )}
 
-        {/* ===== STEP 2: Miniature Generation ===== */}
+        {/* ===== STEP 2: Thumbnail Generation ===== */}
         {step === 2 && (
           <div className="grid md:grid-cols-5 gap-6">
             {/* Left: Controls */}
@@ -771,12 +771,12 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
               </div>
 
               <div className="glass-panel p-6 space-y-4">
-                <h3 className="text-sm font-semibold text-white">Number of Miniatures</h3>
+                <h3 className="text-sm font-semibold text-white">Number of Thumbnails</h3>
                 <div className="flex gap-2">
                   {[1, 2, 3, 4].map(n => (
                     <button
                       key={n}
-                      onClick={() => setMiniatureCount(n)}
+                      onClick={() => setThumbnailCount(n)}
                       className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${thumbnailCount === n
                         ? 'bg-primary/20 text-primary border border-primary/30'
                         : 'bg-white/5 text-zinc-400 border border-white/5 hover:bg-white/10'
@@ -801,52 +801,52 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 ) : (
                   <>
                     <Sparkles size={16} />
-                    Generate Miniatures
+                    Generate Thumbnails
                   </>
                 )}
               </button>
 
             </div>
 
-            {/* Right: Generated Miniatures */}
+            {/* Right: Generated Thumbnails */}
             <div className="md:col-span-3">
-              {generatedMiniatures.length > 0 ? (
+              {generatedThumbnails.length > 0 ? (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-zinc-400">Generated Miniatures — click to select for publishing</h3>
+                  <h3 className="text-sm font-semibold text-zinc-400">Generated Thumbnails — click to select for publishing</h3>
                   <div className="grid gap-4">
-                    {generatedMiniatures.map((url, i) => (
+                    {generatedThumbnails.map((url, i) => (
                       <div
                         key={i}
-                        onClick={() => setSelectedMiniature(url)}
-                        className={`glass-panel overflow-hidden group relative cursor-pointer transition-all ${selectedMiniature === url ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
+                        onClick={() => setSelectedThumbnail(url)}
+                        className={`glass-panel overflow-hidden group relative cursor-pointer transition-all ${selectedThumbnail === url ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
                           }`}
                       >
                         <img
                           src={getApiUrl(url)}
-                          alt={`Miniature ${i + 1}`}
+                          alt={`Thumbnail ${i + 1}`}
                           className="w-full aspect-video object-cover"
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100">
                           <button
-                            onClick={(e) => { e.stopPropagation(); handleTélécharger(url); }}
+                            onClick={(e) => { e.stopPropagation(); handleDownload(url); }}
                             className="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-zinc-200 transition-colors"
                           >
-                            <Télécharger size={14} />
+                            <Download size={14} />
                             Télécharger
                           </button>
                         </div>
                         <div className="p-3 flex items-center justify-between">
                           <span className="text-xs text-zinc-500 flex items-center gap-2">
-                            Miniature {i + 1}
-                            {selectedMiniature === url && (
+                            Thumbnail {i + 1}
+                            {selectedThumbnail === url && (
                               <span className="text-primary flex items-center gap-1"><Check size={10} /> Selected</span>
                             )}
                           </span>
                           <button
-                            onClick={(e) => { e.stopPropagation(); handleTélécharger(url); }}
+                            onClick={(e) => { e.stopPropagation(); handleDownload(url); }}
                             className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1"
                           >
-                            <Télécharger size={12} /> Save
+                            <Download size={12} /> Sauvegarder
                           </button>
                         </div>
                       </div>
@@ -873,7 +873,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                   </button>
 
                   {/* Proceed to Description */}
-                  {selectedMiniature && (
+                  {selectedThumbnail && (
                     <button
                       onClick={() => setStep(3)}
                       className="w-full btn-primary py-4 text-sm font-bold flex items-center justify-center gap-2"
@@ -918,16 +918,16 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 <ArrowLeft size={12} /> Back to Generate
               </button>
 
-              {/* Selected Miniature Preview */}
-              {selectedMiniature && (
+              {/* Selected Thumbnail Preview */}
+              {selectedThumbnail && (
                 <div className="glass-panel overflow-hidden">
                   <img
-                    src={getApiUrl(selectedMiniature)}
+                    src={getApiUrl(selectedThumbnail)}
                     alt="Selected thumbnail"
                     className="w-full aspect-video object-cover"
                   />
                   <div className="p-3">
-                    <span className="text-xs text-green-400 flex items-center gap-1"><Check size={10} /> Selected Miniature</span>
+                    <span className="text-xs text-green-400 flex items-center gap-1"><Check size={10} /> Selected Thumbnail</span>
                   </div>
                 </div>
               )}
@@ -973,14 +973,14 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 </div>
               )}
 
-              {/* Next: Publier */}
+              {/* Next: Publish */}
               {description && (
                 <button
                   onClick={() => setStep(4)}
                   className="w-full btn-primary py-4 text-sm font-bold flex items-center justify-center gap-2"
                 >
                   <ArrowRight size={16} />
-                  Next: Publier
+                  Next: Publish
                 </button>
               )}
             </div>
@@ -1019,10 +1019,10 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
           </div>
         )}
 
-        {/* ===== STEP 4: Publier to YouTube ===== */}
+        {/* ===== STEP 4: Publish to YouTube ===== */}
         {step === 4 && (
           <div className="grid md:grid-cols-5 gap-6">
-            {/* Left: Summary & Publier */}
+            {/* Left: Summary & Publish */}
             <div className="md:col-span-2 space-y-4">
               <button
                 onClick={() => setStep(3)}
@@ -1031,16 +1031,16 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 <ArrowLeft size={12} /> Back to Description
               </button>
 
-              {/* Selected Miniature Preview */}
-              {selectedMiniature && (
+              {/* Selected Thumbnail Preview */}
+              {selectedThumbnail && (
                 <div className="glass-panel overflow-hidden">
                   <img
-                    src={getApiUrl(selectedMiniature)}
+                    src={getApiUrl(selectedThumbnail)}
                     alt="Selected thumbnail"
                     className="w-full aspect-video object-cover"
                   />
                   <div className="p-3">
-                    <span className="text-xs text-green-400 flex items-center gap-1"><Check size={10} /> Selected Miniature</span>
+                    <span className="text-xs text-green-400 flex items-center gap-1"><Check size={10} /> Selected Thumbnail</span>
                   </div>
                 </div>
               )}
@@ -1057,7 +1057,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                 />
               </div>
 
-              {/* Publier Button */}
+              {/* Publish Button */}
               {(!uploadPostKey || !uploadUserId) ? (
                 <div className="glass-panel p-6 space-y-3">
                   <div className="flex items-center gap-2 text-amber-400">
@@ -1071,37 +1071,37 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     onClick={() => { }}
                     className="text-xs text-primary hover:underline flex items-center gap-1"
                   >
-                    <Settings size={12} /> Go to Settings
+                    <Settings size={12} /> Aller aux Paramètres
                   </button>
                 </div>
               ) : (
                 <button
-                  onClick={handlePublier}
-                  disabled={isPubliering}
+                  onClick={handlePublish}
+                  disabled={isPublishing}
                   className="w-full py-4 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isPubliering ? (
+                  {isPublishing ? (
                     <>
                       <Loader2 size={16} className="animate-spin" />
-                      Publiering to YouTube...
+                      Publishing to YouTube...
                     </>
                   ) : (
                     <>
                       <Youtube size={16} />
-                      Publier to YouTube
+                      Publish to YouTube
                     </>
                   )}
                 </button>
               )}
 
-              {/* Publier Result */}
+              {/* Publish Result */}
               {publishResult && (
                 <div className={`glass-panel p-4 ${publishResult.success ? 'border-green-500/30' : 'border-red-500/30'}`}>
                   {publishResult.success ? (
                     <div className="flex items-center gap-2 text-green-400">
                       <CheckCircle2 size={16} />
                       <div>
-                        <p className="text-sm font-medium">Publiered successfully!</p>
+                        <p className="text-sm font-medium">Published successfully!</p>
                         <p className="text-xs text-zinc-500 mt-1">Your video is being uploaded to YouTube asynchronously.</p>
                       </div>
                     </div>
@@ -1109,7 +1109,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     <div className="flex items-center gap-2 text-red-400">
                       <AlertCircle size={16} />
                       <div>
-                        <p className="text-sm font-medium">Publier failed</p>
+                        <p className="text-sm font-medium">Publish failed</p>
                         <p className="text-xs text-zinc-500 mt-1">{publishResult.error}</p>
                       </div>
                     </div>
@@ -1130,7 +1130,7 @@ export default function MiniatureStudio({ geminiApiKey, uploadPostKey, uploadUse
                     onClick={() => setStep(3)}
                     className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
                   >
-                    <ArrowLeft size={10} /> Edit
+                    <ArrowLeft size={10} /> Modifier
                   </button>
                 </div>
 

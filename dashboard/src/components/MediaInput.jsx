@@ -89,7 +89,7 @@ export default function MediaInput({ onProcess, isProcessing }) {
                                 />
                                 <Upload className="mx-auto mb-3 text-zinc-500" size={24} />
                                 <p className="text-zinc-400">Cliquez pour importer ou glissez-déposez</p>
-                                <p className="text-xs text-zinc-600 mt-1">MP4, MOV jusqu'à 500Mo</p>
+                                <p className="text-xs text-zinc-600 mt-1">MP4, MOV jusqu'à 500 Mo</p>
                             </label>
                         )}
                     </div>
