@@ -6,30 +6,26 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    allowedHosts: [
-      'all',
-      '.onrender.com',
-      'openshorts-frontend.onrender.com'
-    ],
-    proxy: {
+    allowedHosts: 'all',
+    proxy: process.env.VITE_API_URL ? {} : {
       '/api': {
-        target: process.env.VITE_API_URL || 'http://backend:8000',
+        target: 'http://backend:8000',
         changeOrigin: true,
       },
       '/videos': {
-        target: process.env.VITE_API_URL || 'http://backend:8000',
+        target: 'http://backend:8000',
         changeOrigin: true,
       },
       '/thumbnails': {
-        target: process.env.VITE_API_URL || 'http://backend:8000',
+        target: 'http://backend:8000',
         changeOrigin: true,
       },
       '/gallery': {
-        target: process.env.VITE_API_URL || 'http://backend:8000',
+        target: 'http://backend:8000',
         changeOrigin: true,
       },
       '/video': {
-        target: process.env.VITE_API_URL || 'http://backend:8000',
+        target: 'http://backend:8000',
         changeOrigin: true,
       },
       '/render': {
